@@ -2,49 +2,693 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="referrer" content="no-referrer">
-<title>Baixe o Maná • Devocional bíblico</title>
-<meta name="description" content="Sua porção diária da Palavra de Deus. Baixe grátis no iPhone ou Android.">
-<meta property="og:title" content="Maná • Devocional bíblico">
-<meta property="og:description" content="Sua porção diária da Palavra de Deus. Baixe grátis no iPhone ou Android.">
-<meta property="og:url" content="https://vhbsolutions.github.io/mana/baixar/">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Maná: devocional bíblico diário, para ler ou ouvir</title>
+<meta name="description" content="Todo dia uma lição da Bíblia para ler ou ouvir em 8 minutos, uma promessa para guardar e um Salmo para dormir. Grátis e sem anúncios, para iPhone e Android.">
 <meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Um pouco da Bíblia, todo dia. Maná, aplicativo grátis">
+<meta property="og:description" content="Uma lição por dia, para ler ou ouvir em 8 minutos. Sem anúncios, para iPhone e Android.">
+<meta property="og:url" content="https://vhbsolutions.github.io/mana/baixar/">
+<meta property="og:image" content="https://vhbsolutions.github.io/mana/baixar/img/compartilhar.jpg">
+<link rel="canonical" href="https://vhbsolutions.github.io/mana/baixar/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0E2C35">
+<link rel="icon" href="img/icone.webp" type="image/webp">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="preload" as="image" href="img/dunas-larga.webp" media="(min-width:861px),(min-aspect-ratio:1001/1000)" fetchpriority="high">
+<link rel="preload" as="image" href="img/dunas-alta.webp" media="(max-width:860px) and (max-aspect-ratio:1/1)" fetchpriority="high">
+<link rel="preload" href="atkinson-700.woff2" as="font" type="font/woff2" crossorigin>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"MobileApplication","name":"Maná: devocional bíblico","applicationCategory":"LifestyleApplication","operatingSystem":"iOS, Android","inLanguage":"pt-BR","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"BRL"},"sameAs":["https://apps.apple.com/br/app/man%C3%A1-devocional-b%C3%ADblico/id6826708397","https://play.google.com/store/apps/details?id=app.mana.leitura"]}
+</script>
+<script>
+(function(u,d){ if(/iPhone|iPad|iPod/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1)) d.className='ios'; else if(/Android/.test(u)) d.className='android'; else d.className='mesa';
+  /* ?loja: endereço do QR Code. No celular, vai direto para a loja; a página fica atrás, com os botões. */
+  if(/[?&]loja\b/.test(location.search)&&d.className!=='mesa') location.replace(d.className==='ios'?'https://apps.apple.com/br/app/man%C3%A1-devocional-b%C3%ADblico/id6826708397':'https://play.google.com/store/apps/details?id=app.mana.leitura&referrer=utm_source%3Dsite%26utm_medium%3Dqrcode');
+})(navigator.userAgent,document.documentElement);
+</script>
 <style>
-:root{color-scheme:light dark;--bg:#fbf8f2;--fg:#14283c;--accent:#174361;--label:white}
-@media(prefers-color-scheme:dark){:root{--bg:#090f16;--fg:#fff9ef;--accent:#ffdfa0;--label:#14283c}}
-body{margin:0;min-height:100vh;min-height:100svh;display:grid;place-items:center;background:var(--bg);color:var(--fg);font:1.0625rem/1.5 system-ui,sans-serif;text-align:center}
-main{width:min(88%,22rem);padding:2rem 0}
-h1{margin:0;font: bold 4rem Georgia,serif;letter-spacing:-.04em}
-p{margin:.5rem 0 2rem}
-a{display:block;background:var(--accent);color:var(--label);font-weight:650;padding:1rem;border-radius:1rem;text-decoration:none;margin:.85rem 0}
-a:focus-visible{outline:3px solid var(--fg);outline-offset:4px}
+@font-face{font-family:Atkinson;src:url(atkinson-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Atkinson;src:url(atkinson-700.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:Literata;src:url(literata-italica.woff2) format("woff2");font-style:italic;font-weight:400;font-display:swap}
+
+/* As cores saem das fotos do filme "Pão de ontem", uma para cada hora do dia.
+   Regra das letras: Atkinson para tudo o que é nosso; Literata itálica só para a Bíblia. */
+:root{
+  --tinta:#0B2028; --mar:#0E2C35; --areia:#F7F3E3; --ceu:#EFE8A4; --cobre:#6A3317; --tarde:#0D4850; --ambar:#D9C19A;
+  --lado:max(clamp(20px,5vw,76px),env(safe-area-inset-left),env(safe-area-inset-right));
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--mar);color:var(--tinta);font:400 19px/1.5 Atkinson,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,h3,p,figure,blockquote,ul{margin:0;padding:0}
+h1,h2{font-weight:700;letter-spacing:-.045em;line-height:.95;text-wrap:balance}
+h1{font-size:clamp(56px,10.4vw,164px)}
+h2{font-size:clamp(39px,5.5vw,84px)}
+p{text-wrap:pretty}
+img,video,svg{display:block;max-width:100%}
+img{height:auto}
+a{color:inherit;text-underline-offset:.22em;text-decoration-thickness:1.5px}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:3px solid currentColor;outline-offset:4px;border-radius:6px}
+[hidden]{display:none!important}
+.pula{position:fixed;left:16px;top:-90px;z-index:50;background:var(--tinta);color:var(--areia);padding:14px 20px;border-radius:12px}
+.pula:focus{top:16px}
+section{position:relative}
+.biblia{font-family:Literata,Georgia,serif;font-style:italic;font-weight:400}
+
+.botao{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 26px;border-radius:14px;font-weight:700;font-size:18px;line-height:1.15;text-align:center;text-decoration:none;transition:transform .15s}
+.botao:hover{transform:translateY(-2px)} .botao:active{transform:scale(.98)}
+.claro{background:var(--areia);color:var(--tinta)}
+.fio{box-shadow:inset 0 0 0 2px currentColor}
+.linha{min-height:48px;display:inline-flex;align-items:center;font-weight:700;text-decoration:underline}
+
+/* Lojas: no celular aparece grande só a loja do aparelho; a outra vira um link. */
+.lojas{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.lojas a{display:block;border-radius:10px;transition:transform .15s}
+.lojas a:hover{transform:translateY(-2px)}
+.lojas img{height:56px;width:auto}
+.outra{display:none}
+.ios .lojas .play,.android .lojas .apple{display:none}
+.ios .outra.o-play,.android .outra.o-apple{display:inline-flex}
+.ios .lojas img,.android .lojas img{height:64px}
+.qr{display:none}
+.mesa .qr{display:flex;gap:18px;align-items:center;font-weight:700;line-height:1.25}
+.qr svg{width:132px;height:132px;border-radius:12px;flex:none}
+
+/* Baixar sempre à mão */
+.sempre{position:fixed;z-index:30;top:22px;right:var(--lado);background:var(--tinta);color:var(--areia);box-shadow:0 0 0 1.5px rgba(247,243,227,.42);min-height:48px;padding:0 20px;font-size:17px}
+.barra{display:none}
+
+/* 1. Amanhecer */
+.topo{min-height:100svh;display:flex;flex-direction:column;justify-content:space-between;padding:22px var(--lado) clamp(28px,5vh,56px);isolation:isolate;overflow:hidden;color:var(--tinta)}
+.topo picture{position:absolute;inset:0;z-index:-1}
+.topo picture img,.vento{width:100%;height:100%;object-fit:cover;object-position:62% 40%}
+.vento{position:absolute;inset:0;z-index:-1;opacity:0;transition:opacity 1.2s}
+.vento.soprando{opacity:1}
+.topo::after{content:"";position:absolute;inset:auto 0 0;height:46%;z-index:-1;background:linear-gradient(transparent,rgba(6,28,35,.5) 40%,rgba(6,28,35,.68))}
+.parar{position:absolute;right:var(--lado);top:86px;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;color:var(--tinta);opacity:.72;transition:opacity .2s}
+.parar:hover{opacity:1} .parar svg{width:20px;height:20px}
+.parar .ir,.parado .parar .pa{display:none} .parado .parar .ir{display:block}
+.marca{display:inline-flex;align-items:center;gap:12px;font-weight:700;font-size:26px;letter-spacing:-.03em;min-height:48px}
+.marca img{width:42px;height:42px;border-radius:11px}
+.topo h1{margin-top:clamp(18px,4.2vh,52px);font-size:clamp(56px,9.3vw,150px)}
+.topo h1 span:last-child{display:block}
+.pe{display:flex;align-items:flex-end;justify-content:space-between;gap:40px;color:var(--areia)}
+.pe p{font-size:clamp(20px,1.75vw,26px);line-height:1.38;max-width:25em;margin-bottom:22px;text-shadow:0 1px 14px rgba(5,22,28,.55)}
+.pe p b{font-weight:700}
+
+/* 2. Recolher */
+.chao{min-height:100svh;background:#2c4448;color:#fff;display:grid;overflow:hidden}
+.chao>picture,.chao>picture img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.chao::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(100deg,rgba(6,28,35,.9) 0%,rgba(6,28,35,.72) 34%,rgba(6,28,35,.08) 66%);transition:background-color .9s}
+.recolhida .chao::before{background-color:rgba(6,28,35,.86)}
+.antes,.depois{grid-area:1/1;position:relative;z-index:2;padding:clamp(64px,10vh,120px) var(--lado)}
+.antes{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:26px 24px;transition:opacity .5s}
+.antes>div:first-child{align-self:end;position:relative;z-index:2}
+.antes .campo{grid-column:2;grid-row:1/3}
+.cesto{align-self:start;position:relative;z-index:2}
+.antes #dica{font-weight:700;margin:0 0 14px;font-size:21px}
+.antes .trecho{margin:0 0 14px;font-size:clamp(23px,2.1vw,31px);line-height:1.36;max-width:21em}
+.trecho span{color:transparent;border-radius:.3em;background:linear-gradient(rgba(247,243,227,.2),rgba(247,243,227,.2)) 0 50%/100% 76% no-repeat;box-decoration-break:clone;-webkit-box-decoration-break:clone;transition:color .5s .5s,background-size .4s .4s}
+.trecho span.veio{color:#fff;background-size:100% 0%}
+.mao{position:absolute;left:0;top:0;width:52px;z-index:3;opacity:0;pointer-events:none;filter:drop-shadow(0 6px 8px rgba(3,18,24,.6))}
+.antes p{margin:24px 0 28px;font-size:21px;max-width:23em}
+.recolhida .antes{opacity:0;visibility:hidden;transition:opacity .5s,visibility 0s .5s}
+.campo{position:relative;min-height:340px;touch-action:pan-y;cursor:pointer;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.grao{position:absolute;width:var(--t);aspect-ratio:1;margin:calc(var(--t)/-2);transform:rotate(var(--r));filter:brightness(1.12) drop-shadow(8px 10px 6px rgba(3,18,24,.66));transition:transform .75s cubic-bezier(.5,-.25,.7,1),opacity .3s .45s;pointer-events:none}
+.chama .grao{animation:chama 3.4s ease-in-out infinite;animation-delay:calc(var(--i)*.21s)}
+@keyframes chama{0%,72%,100%{translate:0 0}80%{translate:0 -7px}88%{translate:0 0}}
+.grao.foi{animation:none;transform:translate(var(--vx),var(--vy)) rotate(calc(var(--r) + 200deg)) scale(.25);opacity:0}
+.depois{align-self:center;visibility:hidden;opacity:0;transform:translateY(18px);transition:opacity .9s .35s,transform .9s .35s cubic-bezier(.2,.8,.2,1),visibility 0s .35s}
+.recolhida .depois{visibility:visible;opacity:1;transform:none}
+.depois blockquote{font-size:clamp(33px,5vw,76px);line-height:1.17;letter-spacing:-.022em;max-width:17em;text-wrap:balance}
+.depois cite{display:block;font-style:normal;margin:26px 0 0;font-weight:700}
+.depois cite span{font-weight:400;opacity:.86;display:block;font-size:16px}
+.acoes{display:flex;flex-wrap:wrap;gap:12px 26px;align-items:center;margin-top:40px}
+.depois .amanha{margin-top:clamp(36px,6vh,64px);font-size:clamp(22px,2vw,28px);font-weight:700;line-height:1.25;max-width:24em}
+.depois .amanha+.acoes{margin-top:18px}
+
+/* 3. De onde vem o nome */
+.nome{background:#081a2b;color:var(--areia);display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
+.nome .txt{padding:clamp(72px,12vh,150px) clamp(20px,6vw,110px) clamp(72px,12vh,150px) var(--lado);align-self:center}
+.nome .txt p{font-size:clamp(20px,1.7vw,25px);max-width:27em;margin-top:28px}
+.nome .txt p+p{margin-top:18px}
+.filme{position:relative;min-height:min(92svh,860px);width:100%;overflow:hidden;text-align:left}
+.filme img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 46%;transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+.filme:hover img{transform:scale(1.025)}
+.filme:focus-visible{outline-offset:-6px}
+.filme span{position:absolute;left:0;right:0;bottom:0;padding:120px clamp(20px,3vw,44px) 34px;display:flex;align-items:center;gap:18px;font-weight:700;font-size:22px;line-height:1.2;background:linear-gradient(transparent,rgba(4,12,20,.86))}
+.filme small{display:block;font-weight:400;font-size:17px;margin-top:3px}
+.toca{flex:none;width:68px;height:68px;border-radius:50%;background:var(--ceu);color:var(--tinta);display:grid;place-items:center}
+.toca svg{width:26px;height:26px}
+
+/* 4. O dia: a hora é o título grande, e cada hora tem a sua luz */
+.hora{font-weight:700;font-size:clamp(92px,17vw,268px);line-height:.8;letter-spacing:-.065em;margin-left:-.055em;display:block}
+.meio .hora{font-size:clamp(92px,14.4vw,236px)}
+.noite .hora{letter-spacing:-.045em}
+.fala p{font-size:clamp(19px,1.5vw,23px);max-width:27em;margin-top:22px}
+.ouvir{display:grid;grid-template-columns:64px minmax(0,1fr);gap:2px 18px;align-items:center;width:100%;max-width:430px;margin-top:34px;text-align:left}
+.ouvir i{grid-row:1/3;width:64px;height:64px;border-radius:50%;border:2px solid currentColor;display:grid;place-items:center;transition:background-color .2s}
+.ouvir svg{width:24px;height:24px}
+.ouvir .pausa,.tocando .play1{display:none} .tocando .pausa{display:block}
+.ouvir b{line-height:1.25;align-self:end}
+.ouvir em{font-style:normal;font-size:16.5px;align-self:start;font-variant-numeric:tabular-nums}
+.ouvir u{grid-column:2;display:block;height:3px;border-radius:3px;margin-top:9px;background:linear-gradient(currentColor,currentColor) 0/var(--p,0%) 100% no-repeat,color-mix(in srgb,currentColor 28%,transparent)}
+
+.manha{background:var(--ceu);display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);overflow:hidden}
+.manha .fala{padding:clamp(72px,11vh,130px) 32px clamp(72px,11vh,130px) var(--lado)}
+.manha h2{margin-top:clamp(30px,5vh,58px);max-width:9.5em}
+.cena{position:relative;overflow:hidden;min-height:860px}
+.cena>img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;object-position:34% 50%}
+.fone{position:absolute;right:var(--lado);bottom:clamp(36px,7vh,80px);width:min(47%,318px);padding:9px;border-radius:46px;background:#0a1114;box-shadow:0 34px 60px -14px rgba(5,16,20,.62)}
+.fone img{border-radius:38px;width:100%}
+
+.meio{background:var(--cobre);color:var(--areia);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
+.meio figure{position:relative;min-height:100%;overflow:hidden}
+.meio figure img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 24%}
+.meio .fala{padding:clamp(72px,11vh,130px) var(--lado) clamp(72px,11vh,130px) clamp(20px,6vw,100px)}
+.meio h2{margin-top:clamp(30px,5vh,58px);font-size:clamp(34px,4vw,62px);line-height:1;max-width:13em}
+.pesos{list-style:none;margin-top:30px;border-top:1.5px solid rgba(247,243,227,.4)}
+.pesos button{display:block;width:100%;min-height:58px;padding:13px 0;text-align:left;font-size:clamp(20px,1.7vw,25px);line-height:1.25;border-bottom:1.5px solid rgba(247,243,227,.4);transition:padding .25s,background-color .25s,color .25s}
+.pesos button:hover{padding-left:14px}
+.pesos button[aria-pressed=true]{background:var(--areia);color:var(--cobre);padding-left:18px;font-weight:700}
+.resposta{min-height:5.2em}
+
+.tarde{background:var(--tarde);color:var(--areia);display:grid;grid-template-columns:minmax(0,8fr) minmax(0,4fr)}
+.tarde .fala{padding:clamp(76px,12vh,150px) clamp(20px,4vw,70px) clamp(76px,12vh,150px) var(--lado)}
+.tarde h2{margin-top:clamp(30px,5vh,58px);font-size:clamp(46px,8vw,128px)}
+.tarde figure{max-height:1200px;min-height:0;position:relative}.tarde figure img{width:100%;height:100%;object-fit:cover;object-position:46% 46%}
+.cena-cel,.so-cel,.move{display:none}
+.pedido{margin-top:44px;padding-top:26px;border-top:1.5px solid rgba(247,243,227,.4);max-width:640px}
+.pedido small{font-size:16.5px}
+.pedido p{font-size:clamp(22px,2vw,29px);line-height:1.35;margin:6px 0 22px;max-width:none}
+.pedido .botao[aria-pressed=true]{background:var(--ceu)}
+.pedido output{display:block;min-height:3em;margin-top:14px}
+
+.noite{background:#000;color:var(--ambar);display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);overflow:hidden}
+.noite .fala{padding:clamp(80px,13vh,160px) 0 clamp(80px,13vh,160px) var(--lado);position:relative;z-index:1}
+.noite h2{margin-top:clamp(30px,5vh,58px);max-width:9em}
+.noite figure{position:relative;overflow:hidden;min-height:520px;transition:opacity 2.4s}
+.noite figure>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:70% 62%}
+.noite .fone{z-index:1;box-shadow:0 0 0 1.5px rgba(217,193,154,.3),0 34px 60px -14px #000}
+.noite figure::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#000,transparent 34%),linear-gradient(#000,transparent 22%,transparent 80%,#000)}
+.noite .hora,.noite h2,.noite p{transition:opacity 2.4s}
+.apagada .noite figure{opacity:0}
+.apagada .noite .hora,.apagada .noite h2,.apagada .noite p{opacity:.3}
+.apagada .sempre,.apagada .barra{opacity:0;pointer-events:none}
+.sempre,.barra{transition:opacity .6s,transform .3s}
+
+/* 5. Dúvidas, ainda de noite */
+.duvidas{background:#000;color:var(--ambar);padding:0 var(--lado) clamp(90px,14vh,170px);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(30px,6vw,100px)}
+.duvidas h2{font-size:clamp(34px,4vw,60px)}
+.duvidas details{border-top:1.5px solid rgba(217,193,154,.34)}
+.duvidas details:last-child{border-bottom:1.5px solid rgba(217,193,154,.34)}
+.duvidas summary{min-height:68px;padding:18px 0;font-weight:700;font-size:clamp(20px,1.6vw,24px);line-height:1.25;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:20px}
+.duvidas summary::-webkit-details-marker{display:none}
+.duvidas summary::after{content:"";flex:none;width:12px;height:12px;border:solid currentColor;border-width:0 2.5px 2.5px 0;transform:translateY(-3px) rotate(45deg);transition:transform .2s}
+.duvidas details[open] summary::after{transform:translateY(3px) rotate(225deg)}
+.duvidas details p{padding:0 40px 26px 0;max-width:34em}
+
+/* 6. Amanhã cedo */
+.fim{background:var(--ceu);display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);min-height:100svh}
+.fim .fala{padding:clamp(72px,12vh,140px) 24px clamp(56px,9vh,100px) var(--lado);display:flex;flex-direction:column;justify-content:space-between;gap:48px}
+.fim h2{font-size:clamp(56px,9vw,146px);max-width:6.4em}
+.fim p{margin:0 0 24px}
+.fim figure{position:relative;overflow:hidden}
+.fim figure img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 20%}
+.fim .saida{display:flex;flex-wrap:wrap;gap:34px 56px;align-items:flex-end}
+footer{background:var(--mar);color:var(--areia);padding:26px var(--lado);display:flex;flex-wrap:wrap;gap:6px 30px;align-items:center}
+footer .marca{margin-right:auto;font-size:22px}
+footer .marca img{width:34px;height:34px;border-radius:9px}
+footer a,footer button{min-height:48px;display:inline-flex;align-items:center;text-decoration:underline;text-underline-offset:.22em}
+
+dialog{border:0;border-radius:18px;padding:0;background:#081a2b;color:var(--areia);max-width:min(560px,92vw);max-height:94dvh}
+dialog::backdrop{background:rgba(2,8,12,.86)}
+dialog form{display:flex;justify-content:flex-end}
+dialog form button{min-height:52px;padding:0 20px;font-weight:700;text-decoration:underline;text-underline-offset:.22em}
+#filme video{height:min(82dvh,150vw);width:auto;max-width:92vw;background:#000}
+#creditos div{padding:0 26px 30px} #creditos p{margin-top:14px;font-size:17px}
+
+@media(max-width:860px){
+  .sempre{display:none}
+  .barra{display:flex;position:fixed;z-index:30;left:0;right:0;bottom:0;padding:10px 16px calc(10px + env(safe-area-inset-bottom));gap:12px;align-items:center;background:var(--tinta);color:var(--areia);transform:translateY(110%)}
+  .barra.sobe{transform:none}
+  .barra img{width:44px;height:44px;border-radius:11px}
+  .barra span{font-weight:700;line-height:1.15;margin-right:auto}
+  .barra small{display:block;font-weight:400;font-size:15.5px}
+  .barra .botao{min-height:50px;padding:0 20px}
+  .topo picture img,.vento{object-position:50% 58%}
+  .parar{top:22px;right:12px}
+  .topo::after{height:51%;background:linear-gradient(transparent,rgba(6,28,35,.5) 22%,rgba(6,28,35,.72))}
+  @media(max-height:640px){.topo::after{height:54%;background:linear-gradient(transparent,rgba(6,28,35,.66) 20%,rgba(6,28,35,.74))}}
+  @media(max-width:350px){.barra{gap:9px;padding-left:12px;padding-right:12px}.barra .botao{padding:0 15px}.barra small{font-size:14.5px;letter-spacing:-.01em;white-space:nowrap}}
+  .topo h1{font-size:clamp(52px,17.4vw,104px)}
+  .topo h1 span{display:block}
+  .pe{display:block} .pe p{margin-bottom:18px}
+  .chao::before{background:linear-gradient(rgba(6,28,35,.9) 0%,rgba(6,28,35,.6) 26%,rgba(6,28,35,.05) 38%,rgba(6,28,35,.05) 56%,rgba(6,28,35,.88) 70%)}
+  .antes{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(200px,1fr) auto;padding-top:38px;padding-bottom:78px;gap:0}
+  .antes h2{font-size:clamp(33px,10vw,60px)}
+  .antes .campo{grid-column:1;grid-row:2;min-height:200px}
+  .antes .trecho{font-size:20px;margin-bottom:2px} .antes #dica{font-size:20px;margin-bottom:8px}
+  .antes>div:first-child{align-self:start}
+  .antes p{margin:12px 0 8px;font-size:18px;line-height:1.42}
+  .antes{align-self:start;min-height:100svh;box-sizing:border-box}
+  .depois{padding-top:44px;padding-bottom:92px}
+  .depois blockquote{font-size:clamp(29px,8.4vw,60px)} .depois cite{margin-top:18px} .depois .acoes{margin-top:22px;gap:4px 24px} .depois .amanha{margin-top:26px;font-size:20px} .depois .amanha+.acoes{margin-top:14px}
+  .nome,.manha,.meio,.tarde,.noite,.duvidas,.fim{grid-template-columns:minmax(0,1fr)}
+  .nome .txt,.manha .fala,.meio .fala{padding:76px var(--lado) 56px}
+  .filme{min-height:128vw}
+  .hora,.meio .hora{font-size:31vw}
+  .topo .qr{display:none}
+  .manha .fala{padding-bottom:44px}
+  .cena{min-height:0;height:138vw}
+  .fone{width:54%;bottom:44px;border-radius:34px;padding:7px} .fone img{border-radius:28px}
+  .meio figure{min-height:112vw} .meio figure img{object-position:50% 12%}
+  .tarde .fala{padding:76px var(--lado) 56px} .tarde figure{height:104vw}
+  .noite .fala{padding:84px var(--lado) 0} .noite figure{min-height:138vw}
+  .noite figure::after{background:linear-gradient(#000,transparent 26%,transparent 78%,#000)}
+  .noite figure>img{object-position:60% 60%}
+  .duvidas{padding-top:40px}
+  .fim{min-height:0} .fim .fala{padding:76px var(--lado) 40px;gap:30px}
+  .fim figure{height:118vw} .fim figure img{object-position:50% 12%}
+  footer{padding-bottom:100px} footer .marca{width:100%}
+}
+/* celular deitado ou janela pequena e larga: a foto larga e a frase em duas linhas */
+@media(max-width:860px) and (min-aspect-ratio:1001/1000){
+  .topo picture img,.vento{object-position:62% 40%}
+  .topo h1{font-size:clamp(38px,9.3vw,80px);margin-top:12px} .topo h1 span{display:inline} .topo h1 span:last-child{display:block}
+  .topo::after{height:50%;background:linear-gradient(transparent,rgba(6,28,35,.6) 34%,rgba(6,28,35,.74))}
+  .pe{margin-top:56px}
+}
+/* Celular em pé: cada hora abre em tela cheia. A cena fica parada atrás e o texto sobe por cima dela. */
+@media(max-width:860px) and (max-aspect-ratio:1/1){
+  .nome,.manha,.meio,.tarde,.noite,.fim{display:block;overflow:clip}
+  .cena-cel{display:block}
+  .move{display:block;opacity:0;transition:opacity .9s} .move.soprando{opacity:1}
+  .nome,.manha,.meio,.tarde,.noite{display:grid;grid-template-columns:minmax(0,1fr)}
+  .cena-cel,.cena,.meio figure,.tarde figure,.noite figure{grid-area:1/1;position:sticky;top:0;height:100svh;min-height:0;max-height:none;overflow:hidden;align-self:start}
+  .cena-cel>img,.cena>img,.meio figure>img,.tarde figure>img,.noite figure>img,.move{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%}
+  .nome .txt,.manha .fala,.meio .fala,.tarde .fala,.noite .fala{grid-area:1/1;position:relative;z-index:1;padding:0;align-self:start;pointer-events:none}
+  .abre{min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding:0 var(--lado) 108px;color:var(--areia);position:relative}
+  .abre h2{max-width:none!important;margin-top:20px!important;font-size:clamp(35px,10.6vw,76px)!important;line-height:.98;text-wrap:balance}
+  .hora,.meio .hora,.noite .hora{font-size:min(35vw,30svh);letter-spacing:-.065em;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .hora[data-h='12h30'],.hora[data-h='22h15']{font-size:min(29.5vw,30svh)!important}
+  .resto{pointer-events:auto;padding:52px var(--lado) 64px;position:relative}
+  .meio .resto,.tarde .resto,.noite .resto{padding-top:0} .meio .pesos{margin-top:0}
+  .tarde .resto{padding-bottom:44px} .pedido{margin-top:34px} .pedido output{min-height:0;margin-top:0} .pedido output:not(:empty){margin-top:14px}
+  .resto>p:first-child{margin-top:0!important}
+  .fala .resto p,.nome .resto p{font-size:20px}
+  .abre .parar{position:absolute;top:14px;right:10px;color:var(--areia);pointer-events:auto;opacity:1;background:rgba(6,18,22,.62)}
+
+  .nome .abre{justify-content:flex-start;padding-top:44px;background:linear-gradient(rgba(20,10,6,.9),rgba(20,10,6,.86) 14%,rgba(20,10,6,.82) calc(56px + 38vw),transparent calc(56px + 38vw + 20svh))}
+  .nome .abre h2{font-size:clamp(39px,12.9vw,104px)!important;padding-right:40px;margin-top:0!important}
+  .nome .resto{background:#081a2b}
+  .filme{min-height:100svh} .filme span{padding-bottom:100px}
+  .cena>img,.cena .move{top:-13%} .cena .fone:not(.so-cel),.noite figure .fone{display:none}
+  .manha .abre{background:linear-gradient(to top,#0e0a06 96px,rgba(14,10,6,.95) calc(118px + 22vw),rgba(14,10,6,.89) calc(124px + 50vw),transparent calc(124px + 50vw + 21svh))}
+  .manha .resto{background:var(--ceu)}
+  .meio .abre{background:linear-gradient(to top,var(--cobre) 96px,rgba(84,39,16,.95) calc(118px + 22vw),rgba(84,39,16,.89) calc(124px + 56vw),transparent calc(124px + 56vw + 21svh))}
+  .meio .resto{background:var(--cobre)} .meio .abre,.tarde .abre,.noite .abre{padding-bottom:100px} .meio .abre h2{font-size:clamp(31px,9vw,66px)!important}
+  .tarde figure>img,.tarde .move{top:-7%}
+  .tarde .abre{background:linear-gradient(to top,var(--tarde) 96px,rgba(10,60,68,.95) calc(118px + 22vw),rgba(10,60,68,.89) calc(124px + 50vw),transparent calc(124px + 50vw + 21svh))}
+  .tarde .resto{background:var(--tarde)}
+  .noite figure::after{background:linear-gradient(#000,transparent 24%)}
+  .noite figure>img{top:-12%;object-position:66% 50%;animation:respira 16s ease-in-out infinite alternate}
+  .noite .abre{color:var(--ambar);background:linear-gradient(to top,#000 96px,rgba(0,0,0,.95) calc(118px + 22vw),rgba(0,0,0,.89) calc(124px + 46vw),transparent calc(124px + 46vw + 21svh))}
+  .noite .resto{background:#000}
+  .so-cel{display:block;position:relative;right:auto;bottom:auto;width:min(86%,420px);margin:52px auto -64px;padding:8px 8px 0;border-radius:44px 44px 0 0;overflow:hidden;aspect-ratio:.72}
+  .so-cel img{border-radius:37px 37px 0 0}
+  .noite .so-cel{margin-bottom:-20px} .noite .so-cel::after{content:"";position:absolute;inset:55% 0 0;background:linear-gradient(transparent,#000)}
+  .noite .resto{padding-bottom:20px}
+  .so-cel{transition:opacity 2.4s} .apagada .so-cel{opacity:.12}
+
+  .fim{position:relative;min-height:100svh;background:var(--mar);color:var(--areia)}
+  .fim figure{position:absolute;inset:0;height:auto}
+  .fim figure img{object-position:50% 20%}
+  .fim .fala{position:relative;z-index:1;min-height:100svh;justify-content:flex-end;gap:16px;padding:0 var(--lado) 34px;background:linear-gradient(transparent calc(100% - 330px - 58vw),rgba(10,34,42,.88) calc(100% - 215px - 46vw),var(--mar) calc(100% - 170px))}
+  .fim h2{font-size:clamp(40px,min(15.4vw,9.4svh),112px)} .fim p{margin-bottom:16px}
+  footer{padding-top:18px;padding-bottom:calc(30px + env(safe-area-inset-bottom))}
+  .fim .parar{top:14px;right:10px;background:rgba(6,18,22,.62);color:var(--areia);opacity:1}
+}
+@keyframes respira{from{transform:scale(1.02)}to{transform:scale(1.16)}}
+@supports(animation-timeline:view()){@media(prefers-reduced-motion:no-preference){
+  .fone{animation:sobe linear both;animation-timeline:view();animation-range:entry 0% cover 45%}
+  @media not all and (max-width:860px) and (max-aspect-ratio:1/1){.cena>img,.meio figure img,.noite figure>img,.fim figure img{animation:chega linear both;animation-timeline:view();animation-range:cover 0% cover 100%}}
+}}
+@keyframes sobe{from{transform:translateY(90px)}to{transform:none}}
+@keyframes chega{from{scale:1.1}to{scale:1}}
+@media(hover:none){.botao:hover,.lojas a:hover,.filme:hover img{transform:none} .botao:active,.lojas a:active{transform:scale(.97)} .pesos button:hover{padding-left:0} .pesos button[aria-pressed=true]{padding-left:18px} button,a,summary{-webkit-tap-highlight-color:transparent} .pesos button:active{background-color:rgba(247,243,227,.16)} .pesos button[aria-pressed=true]:active{background-color:var(--areia)} .ouvir:active i{background-color:color-mix(in srgb,currentColor 18%,transparent)}}
+.parado .noite figure>img{animation-play-state:paused!important}
+@media(prefers-reduced-motion:reduce){.chama .grao,.noite figure>img{animation:none!important}*,*::before,*::after{transition-duration:.01ms!important;transition-delay:0s!important}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
+<a class="pula" href="#promessa">Ir para o conteúdo</a>
+<a class="botao sempre instalar" href="#baixar">Baixar grátis</a>
+
 <main>
-<h1>Maná</h1>
-<p>Sua porção diária da Palavra de Deus.</p>
-<div id="scan" hidden>
-<svg role="img" aria-label="QR Code para baixar o Maná pelo celular" viewBox="0 0 41 41" width="246" style="max-width:100%;height:auto" shape-rendering="crispEdges"><rect width="41" height="41" fill="white"/><path fill="black" d="M4 4h7v1h-7ZM12 4h3v1h-3ZM16 4h5v1h-5ZM22 4h1v1h-1ZM27 4h1v1h-1ZM30 4h7v1h-7ZM4 5h1v1h-1ZM10 5h1v1h-1ZM13 5h1v1h-1ZM16 5h3v1h-3ZM20 5h1v1h-1ZM22 5h3v1h-3ZM30 5h1v1h-1ZM36 5h1v1h-1ZM4 6h1v1h-1ZM6 6h3v1h-3ZM10 6h1v1h-1ZM14 6h3v1h-3ZM18 6h8v1h-8ZM28 6h1v1h-1ZM30 6h1v1h-1ZM32 6h3v1h-3ZM36 6h1v1h-1ZM4 7h1v1h-1ZM6 7h3v1h-3ZM10 7h1v1h-1ZM12 7h2v1h-2ZM15 7h1v1h-1ZM20 7h2v1h-2ZM23 7h1v1h-1ZM25 7h2v1h-2ZM30 7h1v1h-1ZM32 7h3v1h-3ZM36 7h1v1h-1ZM4 8h1v1h-1ZM6 8h3v1h-3ZM10 8h1v1h-1ZM12 8h3v1h-3ZM16 8h1v1h-1ZM20 8h1v1h-1ZM23 8h1v1h-1ZM25 8h2v1h-2ZM30 8h1v1h-1ZM32 8h3v1h-3ZM36 8h1v1h-1ZM4 9h1v1h-1ZM10 9h1v1h-1ZM12 9h4v1h-4ZM19 9h1v1h-1ZM21 9h1v1h-1ZM24 9h1v1h-1ZM26 9h3v1h-3ZM30 9h1v1h-1ZM36 9h1v1h-1ZM4 10h7v1h-7ZM12 10h1v1h-1ZM14 10h1v1h-1ZM16 10h1v1h-1ZM18 10h1v1h-1ZM20 10h1v1h-1ZM22 10h1v1h-1ZM24 10h1v1h-1ZM26 10h1v1h-1ZM28 10h1v1h-1ZM30 10h7v1h-7ZM12 11h3v1h-3ZM18 11h1v1h-1ZM21 11h6v1h-6ZM28 11h1v1h-1ZM4 12h1v1h-1ZM8 12h1v1h-1ZM10 12h3v1h-3ZM15 12h2v1h-2ZM18 12h2v1h-2ZM21 12h1v1h-1ZM24 12h10v1h-10ZM36 12h1v1h-1ZM4 13h4v1h-4ZM9 13h1v1h-1ZM11 13h1v1h-1ZM14 13h2v1h-2ZM18 13h5v1h-5ZM24 13h4v1h-4ZM29 13h1v1h-1ZM33 13h3v1h-3ZM4 14h4v1h-4ZM10 14h2v1h-2ZM13 14h2v1h-2ZM17 14h4v1h-4ZM22 14h1v1h-1ZM24 14h1v1h-1ZM27 14h2v1h-2ZM30 14h1v1h-1ZM33 14h1v1h-1ZM35 14h1v1h-1ZM5 15h1v1h-1ZM13 15h1v1h-1ZM15 15h3v1h-3ZM23 15h1v1h-1ZM26 15h1v1h-1ZM29 15h1v1h-1ZM35 15h1v1h-1ZM4 16h2v1h-2ZM7 16h1v1h-1ZM10 16h2v1h-2ZM13 16h1v1h-1ZM17 16h1v1h-1ZM19 16h2v1h-2ZM23 16h1v1h-1ZM26 16h1v1h-1ZM28 16h1v1h-1ZM30 16h1v1h-1ZM32 16h2v1h-2ZM35 16h2v1h-2ZM5 17h1v1h-1ZM9 17h1v1h-1ZM11 17h4v1h-4ZM17 17h2v1h-2ZM21 17h4v1h-4ZM28 17h1v1h-1ZM31 17h1v1h-1ZM33 17h1v1h-1ZM5 18h2v1h-2ZM10 18h1v1h-1ZM15 18h1v1h-1ZM17 18h1v1h-1ZM19 18h1v1h-1ZM21 18h1v1h-1ZM24 18h2v1h-2ZM27 18h4v1h-4ZM32 18h4v1h-4ZM4 19h2v1h-2ZM8 19h1v1h-1ZM13 19h1v1h-1ZM16 19h1v1h-1ZM18 19h5v1h-5ZM25 19h1v1h-1ZM28 19h5v1h-5ZM5 20h6v1h-6ZM12 20h5v1h-5ZM18 20h1v1h-1ZM21 20h1v1h-1ZM23 20h1v1h-1ZM25 20h3v1h-3ZM30 20h1v1h-1ZM32 20h1v1h-1ZM35 20h1v1h-1ZM4 21h3v1h-3ZM8 21h1v1h-1ZM13 21h2v1h-2ZM17 21h1v1h-1ZM19 21h1v1h-1ZM26 21h2v1h-2ZM33 21h3v1h-3ZM4 22h1v1h-1ZM10 22h1v1h-1ZM12 22h1v1h-1ZM14 22h1v1h-1ZM18 22h4v1h-4ZM25 22h3v1h-3ZM30 22h2v1h-2ZM33 22h1v1h-1ZM35 22h1v1h-1ZM6 23h2v1h-2ZM9 23h1v1h-1ZM11 23h1v1h-1ZM13 23h1v1h-1ZM17 23h2v1h-2ZM20 23h6v1h-6ZM31 23h1v1h-1ZM35 23h1v1h-1ZM5 24h1v1h-1ZM7 24h2v1h-2ZM10 24h1v1h-1ZM12 24h1v1h-1ZM14 24h1v1h-1ZM18 24h1v1h-1ZM22 24h1v1h-1ZM24 24h1v1h-1ZM28 24h1v1h-1ZM30 24h1v1h-1ZM32 24h2v1h-2ZM4 25h1v1h-1ZM6 25h1v1h-1ZM9 25h1v1h-1ZM12 25h2v1h-2ZM17 25h2v1h-2ZM20 25h1v1h-1ZM23 25h1v1h-1ZM26 25h4v1h-4ZM31 25h1v1h-1ZM34 25h2v1h-2ZM8 26h1v1h-1ZM10 26h3v1h-3ZM14 26h2v1h-2ZM18 26h1v1h-1ZM20 26h4v1h-4ZM25 26h1v1h-1ZM27 26h1v1h-1ZM29 26h1v1h-1ZM31 26h1v1h-1ZM35 26h1v1h-1ZM7 27h2v1h-2ZM12 27h2v1h-2ZM15 27h4v1h-4ZM21 27h1v1h-1ZM23 27h4v1h-4ZM30 27h4v1h-4ZM35 27h2v1h-2ZM4 28h2v1h-2ZM9 28h4v1h-4ZM14 28h1v1h-1ZM17 28h1v1h-1ZM19 28h1v1h-1ZM21 28h1v1h-1ZM24 28h3v1h-3ZM28 28h5v1h-5ZM35 28h1v1h-1ZM12 29h1v1h-1ZM15 29h1v1h-1ZM19 29h4v1h-4ZM25 29h1v1h-1ZM28 29h1v1h-1ZM32 29h1v1h-1ZM34 29h2v1h-2ZM4 30h7v1h-7ZM12 30h4v1h-4ZM17 30h1v1h-1ZM19 30h1v1h-1ZM22 30h1v1h-1ZM24 30h1v1h-1ZM28 30h1v1h-1ZM30 30h1v1h-1ZM32 30h2v1h-2ZM35 30h1v1h-1ZM4 31h1v1h-1ZM10 31h1v1h-1ZM15 31h1v1h-1ZM18 31h2v1h-2ZM23 31h2v1h-2ZM26 31h1v1h-1ZM28 31h1v1h-1ZM32 31h1v1h-1ZM35 31h2v1h-2ZM4 32h1v1h-1ZM6 32h3v1h-3ZM10 32h1v1h-1ZM12 32h1v1h-1ZM15 32h1v1h-1ZM20 32h1v1h-1ZM26 32h1v1h-1ZM28 32h6v1h-6ZM4 33h1v1h-1ZM6 33h3v1h-3ZM10 33h1v1h-1ZM13 33h3v1h-3ZM17 33h1v1h-1ZM21 33h5v1h-5ZM28 33h1v1h-1ZM30 33h4v1h-4ZM35 33h1v1h-1ZM4 34h1v1h-1ZM6 34h3v1h-3ZM10 34h1v1h-1ZM13 34h1v1h-1ZM15 34h3v1h-3ZM19 34h1v1h-1ZM21 34h1v1h-1ZM24 34h5v1h-5ZM30 34h3v1h-3ZM34 34h1v1h-1ZM4 35h1v1h-1ZM10 35h1v1h-1ZM16 35h6v1h-6ZM25 35h1v1h-1ZM28 35h1v1h-1ZM4 36h7v1h-7ZM12 36h1v1h-1ZM14 36h3v1h-3ZM20 36h2v1h-2ZM23 36h6v1h-6ZM30 36h1v1h-1ZM36 36h1v1h-1Z"/></svg>
+<section class="topo" id="inicio">
+  <picture>
+    <source media="(max-width:860px) and (max-aspect-ratio:1/1)" srcset="img/dunas-alta.webp">
+    <img src="img/dunas-larga.webp" alt="" fetchpriority="high">
+  </picture>
+  <video class="vento" id="vento" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+  <button class="parar" id="parar" type="button" aria-label="Parar o movimento do fundo" hidden><svg class="pa" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg><svg class="ir" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.2v15.6L20 12z"/></svg></button>
+  <div>
+    <div class="marca"><img src="img/icone.webp" alt="" width="42" height="42">Maná</div>
+    <h1><span>Um pouco</span> <span>da Bíblia,</span> <span>todo dia.</span></h1>
+  </div>
+  <div class="pe">
+    <div>
+      <p><b>O Maná é um aplicativo grátis</b> com uma lição da Bíblia por dia, para ler ou ouvir em 8 minutos. Sem anúncios.</p>
+      <div class="lojas">
+        <a class="apple" href="https://apps.apple.com/br/app/man%C3%A1-devocional-b%C3%ADblico/id6826708397"><img src="apple.svg" alt="Baixar na App Store"></a>
+        <a class="play" href="https://play.google.com/store/apps/details?id=app.mana.leitura&amp;referrer=utm_source%3Dsite%26utm_medium%3Dpagina"><img src="google.png" alt="Disponível no Google Play"></a>
+      </div>
+      <a class="linha outra o-play" href="https://play.google.com/store/apps/details?id=app.mana.leitura&amp;referrer=utm_source%3Dsite%26utm_medium%3Dpagina">Também tem para Android</a>
+      <a class="linha outra o-apple" href="https://apps.apple.com/br/app/man%C3%A1-devocional-b%C3%ADblico/id6826708397">Também tem para iPhone</a>
+    </div>
+    <div class="qr"><svg role="img" aria-label="QR Code para baixar o Maná pelo celular" viewBox="0 0 41 41" shape-rendering="crispEdges">
+        <rect width="41" height="41" fill="white"/>
+        <path fill="black" d="M4 4h7v1h-7ZM12 4h2v1h-2ZM16 4h1v1h-1ZM18 4h5v1h-5ZM25 4h1v1h-1ZM27 4h1v1h-1ZM30 4h7v1h-7ZM4 5h1v1h-1ZM10 5h1v1h-1ZM14 5h1v1h-1ZM16 5h1v1h-1ZM20 5h2v1h-2ZM23 5h2v1h-2ZM26 5h1v1h-1ZM30 5h1v1h-1ZM36 5h1v1h-1ZM4 6h1v1h-1ZM6 6h3v1h-3ZM10 6h1v1h-1ZM17 6h1v1h-1ZM19 6h2v1h-2ZM23 6h4v1h-4ZM28 6h1v1h-1ZM30 6h1v1h-1ZM32 6h3v1h-3ZM36 6h1v1h-1ZM4 7h1v1h-1ZM6 7h3v1h-3ZM10 7h1v1h-1ZM12 7h1v1h-1ZM14 7h1v1h-1ZM18 7h1v1h-1ZM21 7h4v1h-4ZM30 7h1v1h-1ZM32 7h3v1h-3ZM36 7h1v1h-1ZM4 8h1v1h-1ZM6 8h3v1h-3ZM10 8h1v1h-1ZM12 8h2v1h-2ZM16 8h1v1h-1ZM18 8h1v1h-1ZM22 8h4v1h-4ZM27 8h1v1h-1ZM30 8h1v1h-1ZM32 8h3v1h-3ZM36 8h1v1h-1ZM4 9h1v1h-1ZM10 9h1v1h-1ZM12 9h5v1h-5ZM20 9h2v1h-2ZM23 9h1v1h-1ZM26 9h1v1h-1ZM30 9h1v1h-1ZM36 9h1v1h-1ZM4 10h7v1h-7ZM12 10h1v1h-1ZM14 10h1v1h-1ZM16 10h1v1h-1ZM18 10h1v1h-1ZM20 10h1v1h-1ZM22 10h1v1h-1ZM24 10h1v1h-1ZM26 10h1v1h-1ZM28 10h1v1h-1ZM30 10h7v1h-7ZM12 11h1v1h-1ZM14 11h1v1h-1ZM18 11h5v1h-5ZM25 11h2v1h-2ZM28 11h1v1h-1ZM4 12h1v1h-1ZM8 12h1v1h-1ZM10 12h3v1h-3ZM18 12h1v1h-1ZM21 12h1v1h-1ZM23 12h11v1h-11ZM36 12h1v1h-1ZM4 13h1v1h-1ZM7 13h3v1h-3ZM11 13h5v1h-5ZM17 13h4v1h-4ZM22 13h1v1h-1ZM24 13h4v1h-4ZM29 13h1v1h-1ZM33 13h3v1h-3ZM5 14h2v1h-2ZM8 14h5v1h-5ZM14 14h1v1h-1ZM19 14h3v1h-3ZM24 14h1v1h-1ZM27 14h2v1h-2ZM30 14h1v1h-1ZM33 14h1v1h-1ZM35 14h1v1h-1ZM12 15h2v1h-2ZM15 15h1v1h-1ZM18 15h1v1h-1ZM21 15h3v1h-3ZM25 15h1v1h-1ZM29 15h1v1h-1ZM35 15h1v1h-1ZM4 16h1v1h-1ZM6 16h1v1h-1ZM10 16h1v1h-1ZM14 16h1v1h-1ZM16 16h4v1h-4ZM22 16h5v1h-5ZM30 16h1v1h-1ZM32 16h2v1h-2ZM35 16h2v1h-2ZM7 17h1v1h-1ZM9 17h1v1h-1ZM12 17h1v1h-1ZM14 17h1v1h-1ZM17 17h1v1h-1ZM20 17h2v1h-2ZM23 17h1v1h-1ZM27 17h2v1h-2ZM31 17h1v1h-1ZM33 17h1v1h-1ZM5 18h1v1h-1ZM7 18h1v1h-1ZM9 18h4v1h-4ZM15 18h2v1h-2ZM20 18h2v1h-2ZM23 18h1v1h-1ZM25 18h1v1h-1ZM27 18h4v1h-4ZM32 18h4v1h-4ZM5 19h2v1h-2ZM9 19h1v1h-1ZM11 19h1v1h-1ZM17 19h2v1h-2ZM21 19h5v1h-5ZM28 19h5v1h-5ZM4 20h1v1h-1ZM6 20h1v1h-1ZM9 20h2v1h-2ZM12 20h1v1h-1ZM15 20h1v1h-1ZM19 20h1v1h-1ZM21 20h1v1h-1ZM25 20h3v1h-3ZM30 20h1v1h-1ZM32 20h1v1h-1ZM35 20h1v1h-1ZM5 21h1v1h-1ZM8 21h2v1h-2ZM12 21h3v1h-3ZM16 21h2v1h-2ZM19 21h1v1h-1ZM21 21h1v1h-1ZM25 21h3v1h-3ZM33 21h3v1h-3ZM5 22h4v1h-4ZM10 22h4v1h-4ZM16 22h5v1h-5ZM22 22h1v1h-1ZM26 22h2v1h-2ZM30 22h2v1h-2ZM33 22h1v1h-1ZM35 22h1v1h-1ZM6 23h4v1h-4ZM11 23h1v1h-1ZM13 23h2v1h-2ZM16 23h3v1h-3ZM20 23h1v1h-1ZM23 23h4v1h-4ZM31 23h1v1h-1ZM35 23h1v1h-1ZM4 24h4v1h-4ZM9 24h2v1h-2ZM13 24h3v1h-3ZM20 24h1v1h-1ZM25 24h2v1h-2ZM28 24h1v1h-1ZM30 24h1v1h-1ZM32 24h2v1h-2ZM4 25h3v1h-3ZM8 25h1v1h-1ZM11 25h3v1h-3ZM15 25h4v1h-4ZM22 25h3v1h-3ZM27 25h3v1h-3ZM31 25h1v1h-1ZM34 25h2v1h-2ZM7 26h2v1h-2ZM10 26h2v1h-2ZM14 26h3v1h-3ZM18 26h2v1h-2ZM21 26h2v1h-2ZM24 26h2v1h-2ZM27 26h1v1h-1ZM29 26h1v1h-1ZM31 26h1v1h-1ZM35 26h1v1h-1ZM7 27h1v1h-1ZM9 27h1v1h-1ZM13 27h3v1h-3ZM19 27h3v1h-3ZM25 27h2v1h-2ZM30 27h4v1h-4ZM4 28h2v1h-2ZM7 28h2v1h-2ZM10 28h1v1h-1ZM14 28h1v1h-1ZM17 28h2v1h-2ZM21 28h1v1h-1ZM23 28h4v1h-4ZM28 28h5v1h-5ZM35 28h2v1h-2ZM12 29h3v1h-3ZM16 29h1v1h-1ZM19 29h2v1h-2ZM22 29h1v1h-1ZM28 29h1v1h-1ZM32 29h1v1h-1ZM34 29h2v1h-2ZM4 30h7v1h-7ZM12 30h1v1h-1ZM14 30h6v1h-6ZM21 30h1v1h-1ZM24 30h3v1h-3ZM28 30h1v1h-1ZM30 30h1v1h-1ZM32 30h2v1h-2ZM35 30h1v1h-1ZM4 31h1v1h-1ZM10 31h1v1h-1ZM13 31h1v1h-1ZM15 31h1v1h-1ZM19 31h1v1h-1ZM21 31h5v1h-5ZM28 31h1v1h-1ZM32 31h1v1h-1ZM35 31h2v1h-2ZM4 32h1v1h-1ZM6 32h3v1h-3ZM10 32h1v1h-1ZM12 32h1v1h-1ZM14 32h4v1h-4ZM22 32h1v1h-1ZM24 32h1v1h-1ZM28 32h6v1h-6ZM4 33h1v1h-1ZM6 33h3v1h-3ZM10 33h1v1h-1ZM13 33h6v1h-6ZM20 33h2v1h-2ZM23 33h1v1h-1ZM25 33h1v1h-1ZM28 33h1v1h-1ZM30 33h4v1h-4ZM4 34h1v1h-1ZM6 34h3v1h-3ZM10 34h1v1h-1ZM14 34h1v1h-1ZM16 34h2v1h-2ZM20 34h2v1h-2ZM23 34h1v1h-1ZM25 34h4v1h-4ZM30 34h3v1h-3ZM34 34h1v1h-1ZM4 35h1v1h-1ZM10 35h1v1h-1ZM14 35h3v1h-3ZM21 35h1v1h-1ZM23 35h3v1h-3ZM28 35h1v1h-1ZM4 36h7v1h-7ZM12 36h2v1h-2ZM16 36h1v1h-1ZM19 36h3v1h-3ZM24 36h5v1h-5ZM30 36h1v1h-1ZM36 36h1v1h-1Z"/>
+      </svg><span>Aponte a câmera<br>do celular e baixe</span></div>
+  </div>
+</section>
+
+<section class="chao" id="promessa" aria-labelledby="t-chao">
+  <picture><source media="(max-width:860px)" srcset="img/chao-alto.webp"><img src="img/chao.webp" alt="" loading="lazy"></picture>
+  <div class="antes">
+    <div>
+      <h2 id="t-chao">Recolha a promessa de hoje.</h2>
+      <p>Na Bíblia, o maná é o pão que caía do céu. De manhã, cada pessoa recolhia o seu do chão.</p>
+    </div>
+    <div class="campo" id="campo" aria-hidden="true"><svg class="mao" id="mao" viewBox="0 0 48 56"><path d="M17 4.5c2.6 0 4.5 2 4.5 4.6v13.6l1.2-.1c2-.2 3.700.7 4.500 2.200 1.200-.700 4.200-.800 5.600 1.600 2-.700 5.200.100 6 3.200 2.800-.200 5 1.700 5 5.200v5.200c0 8-4.700 13-12.600 13h-4.700c-4.600 0-7.700-1.700-10.300-5.300L6.900 34.900c-1.600-2.300-1.200-5 .8-6.300 1.700-1.100 3.800-.8 5.300.8V9.100c0-2.600 1.600-4.600 4-4.600z" fill="#F7F3E3" stroke="#0B2028" stroke-width="2.4" stroke-linejoin="round"/></svg></div>
+    <div class="cesto">
+      <p id="dica"></p>
+      <p class="biblia trecho" id="trecho" aria-hidden="true"></p>
+      <button class="linha" id="tudo" type="button">Recolher tudo de uma vez</button>
+    </div>
+  </div>
+  <div class="depois" id="depois" tabindex="-1">
+    <blockquote class="biblia" id="verso"></blockquote>
+    <cite><b id="ref"></b><span id="cred"></span></cite>
+    <div class="acoes">
+      <button class="botao fio" id="mandar" type="button">Mandar para alguém</button>
+      <button class="linha" id="espalhar" type="button">Espalhar os grãos de novo</button>
+    </div>
+    <p class="amanha" id="amanha">Essa é a de hoje. A de amanhã chega pelo aplicativo, e são 365 no ano.</p>
+    <div class="acoes"><a class="botao claro instalar" href="#baixar">Baixar e receber a de amanhã</a></div>
+  </div>
+</section>
+
+<section class="nome" aria-labelledby="t-nome">
+  <div class="cena-cel"><img src="img/cel-maos.webp" alt="" loading="lazy"><video class="move" data-v="cel-maos.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video></div>
+  <div class="txt">
+    <div class="abre"><h2 id="t-nome">O maná só durava um dia.</h2></div><div class="resto">
+    <p>O povo de Israel atravessava o deserto e não tinha o que comer. Toda manhã, Deus mandava o maná, e cada um recolhia só o daquele dia. Quem guardava para o dia seguinte achava tudo estragado.</p>
+    <p>Está em Êxodo 16. O aplicativo tem esse nome porque funciona do mesmo jeito: pouco, todo dia. E se você perder um dia, sem culpa: todo dia tem pão novo.</p>
+  </div></div>
+  <button class="filme" id="ver" type="button" aria-haspopup="dialog">
+    <img src="img/acampamento.webp" alt="" loading="lazy"><video class="move" data-v="cel-filme.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+    <span><i class="toca" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.2v15.6L20 12z"/></svg></i><span style="all:unset">Ver o filme Pão de ontem<small>55 segundos, com legenda</small></span></span>
+  </button>
+</section>
+
+<div id="experiencia">
+<section class="manha" aria-labelledby="t-manha">
+  <div class="fala">
+    <div class="abre"><span class="hora" data-h="6h40">6h40</span>
+    <h2 id="t-manha">Leia enquanto o café esfria.</h2></div><div class="resto">
+    <p>A lição do dia tem um texto da Bíblia, uma reflexão curta e um desafio para levar com você. Se as mãos estiverem ocupadas, aperte ouvir: são duas vozes para escolher, com música baixa ao fundo.</p>
+    <p>No fim, a música continua por 3 minutos para você orar.</p>
+    <button class="ouvir" type="button" data-som="emaus-musica.m4a" data-nome="Jesus no caminho de Emaús"></button>
+    <div class="fone so-cel"><img src="img/tela-hoje.webp" width="720" height="1643" loading="lazy" alt="Tela Hoje do Maná, com a lição do dia e a promessa para recolher."></div></div>
+  </div>
+  <div class="cena">
+    <img src="img/cafe.webp" alt="Mãos segurando o celular ao lado de uma caneca de café." loading="lazy"><video class="move" data-v="cel-cafe.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+    <div class="fone"><img src="img/tela-hoje.webp" width="720" height="1643" loading="lazy" alt="Tela Hoje do Maná, com a lição do dia e a promessa para recolher."></div>
+  </div>
+</section>
+
+<section class="meio" aria-labelledby="t-meio">
+  <figure><img src="img/onibus.webp" loading="lazy" alt="Homem de fone de ouvido, de olhos fechados, na janela do ônibus."><video class="move" data-v="cel-onibus.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video></figure>
+  <div class="fala">
+    <div class="abre"><span class="hora" data-h="12h30">12h30</span>
+    <h2 id="t-meio">Quando o barulho para, o que volta à sua cabeça?</h2></div><div class="resto">
+    <ul class="pesos" id="pesos">
+      <li><button type="button" aria-pressed="false" data-r="ansiedade, medo, tristeza, culpa e solidão">Um aperto que eu não sei explicar</button></li>
+      <li><button type="button" aria-pressed="false" data-r="oração, dúvidas, recomeço e gratidão">Deus e a minha fé</button></li>
+      <li><button type="button" aria-pressed="false" data-r="casamento, família, filhos e perdão">Uma pessoa, ou uma conversa</button></li>
+      <li><button type="button" aria-pressed="false" data-r="identidade, decisões, trabalho e espera">Meu trabalho ou o rumo da minha vida</button></li>
+      <li><button type="button" aria-pressed="false" data-r="dívidas, desemprego e contentamento">As contas e o que pode faltar</button></li>
+      <li><button type="button" aria-pressed="false" data-r="sono, diagnóstico, dor e o cansaço de quem cuida">Minha saúde, ou a de alguém</button></li>
+    </ul>
+    <p class="resposta" id="resposta" aria-live="polite">É assim que a Meditação começa no aplicativo. São cinco perguntas, e as suas respostas ficam só no seu celular.</p>
+    <button class="ouvir" type="button" data-som="passaros-musica.m4a" data-nome="Meditação: Olhe para os Pássaros"></button></div>
+  </div>
+</section>
+
+<section class="tarde" id="grupo" aria-labelledby="t-tarde">
+  <div class="fala">
+    <div class="abre"><span class="hora" data-h="19h">19h</span>
+    <h2 id="t-tarde">Você pode orar por mim?</h2></div><div class="resto">
+    <p>Chame a família, os amigos ou a igreja para um grupo. Só quem está nele vê os pedidos. E quando você ora, a pessoa fica sabendo.</p>
+    <div class="pedido">
+      <small>Exemplo de pedido</small>
+      <p>“A cirurgia da minha mãe é amanhã cedo. Orem por ela e pela equipe médica.”</p>
+      <button class="botao claro" id="orar" type="button" aria-pressed="false">Orar agora</button>
+      <output id="orou"></output>
+    </div></div>
+  </div>
+  <figure><img src="img/oracao.webp" loading="lazy" alt="Mãos juntas em oração sobre uma mesa de madeira."><video class="move" data-v="cel-oracao.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video></figure>
+</section>
+
+<section class="noite" aria-labelledby="t-noite">
+  <div class="fala">
+    <div class="abre"><span class="hora" data-h="22h15">22h15</span>
+    <h2 id="t-noite">Um Salmo, e a tela se apaga.</h2></div><div class="resto">
+    <p>São 22 Salmos lidos devagar, com cordas e som de chuva, mar ou vento. Você escolhe em quantos minutos tudo vai sumindo até o silêncio.</p>
+    <button class="ouvir" type="button" data-som="salmo4-descanso.m4a" data-nome="Salmo 4, com chuva fina" data-apaga></button>
+    <div class="fone so-cel"><img src="img/tela-descanso.webp" width="720" height="1644" loading="lazy" alt="Tela Descanso do Maná, com o Salmo desta noite."></div></div>
+  </div>
+  <figure><img src="img/quarto.webp" loading="lazy" alt="Quarto escuro, com a cidade acesa do outro lado da janela."><div class="fone"><img src="img/tela-descanso.webp" width="720" height="1644" loading="lazy" alt="Tela Descanso do Maná: Salmo desta noite, som de chuva fina e a escolha de desligar em 15, 30, 45 ou 60 minutos."></div></figure>
+</section>
 </div>
-<p id="status" role="status">Baixe grátis no seu celular</p>
-<a id="ios" href="https://apps.apple.com/br/app/man%C3%A1-devocional-b%C3%ADblico/id6826708397">iPhone · App Store</a>
-<a id="android" href="https://play.google.com/store/apps/details?id=app.mana.leitura">Android · Google Play</a>
+
+<section class="duvidas" id="duvidas" aria-labelledby="t-duv">
+  <h2 id="t-duv">Perguntas de quem ainda não baixou</h2>
+  <div>
+    <details open><summary>É grátis mesmo?</summary><p>É. Você baixa e usa sem pagar, e não aparece anúncio em nenhuma tela.</p></details>
+    <details><summary>É de alguma igreja?</summary><p>Não. O Maná é para qualquer pessoa que queira ler a Bíblia todo dia.</p></details>
+    <details><summary>Preciso criar uma conta?</summary><p>Precisa, para o aplicativo guardar suas lições e anotações. Dá para entrar com a conta da Apple, do Google ou com e-mail. O Maná é para maiores de 18 anos.</p></details>
+    <details><summary>Quem vê o que eu escrevo?</summary><p>Suas anotações são só suas. O que você publica em um grupo aparece para quem participa daquele grupo. Não vendemos seus dados, e você pode excluir a conta quando quiser.</p></details>
+    <details><summary>Funciona sem internet?</summary><p>As 365 promessas e as lições que você já abriu, sim. Para abrir uma lição nova ou ouvir a narração pela primeira vez, você precisa de internet.</p></details>
+  </div>
+</section>
+
+<section class="fim" id="baixar" aria-labelledby="t-fim">
+  <div class="fala">
+    <h2 id="t-fim">Amanhã cedo tem de novo.</h2>
+    <div class="saida">
+      <div>
+        <p>Baixe hoje e comece pela lição de hoje.</p>
+        <div class="lojas">
+          <a class="apple" href="https://apps.apple.com/br/app/man%C3%A1-devocional-b%C3%ADblico/id6826708397"><img src="apple.svg" alt="Baixar na App Store"></a>
+          <a class="play" href="https://play.google.com/store/apps/details?id=app.mana.leitura&amp;referrer=utm_source%3Dsite%26utm_medium%3Dpagina"><img src="google.png" alt="Disponível no Google Play"></a>
+        </div>
+        <a class="linha outra o-play" href="https://play.google.com/store/apps/details?id=app.mana.leitura&amp;referrer=utm_source%3Dsite%26utm_medium%3Dpagina">Também tem para Android</a>
+        <a class="linha outra o-apple" href="https://apps.apple.com/br/app/man%C3%A1-devocional-b%C3%ADblico/id6826708397">Também tem para iPhone</a>
+      </div>
+      <div class="qr"><svg role="img" aria-label="QR Code para baixar o Maná pelo celular" viewBox="0 0 41 41" shape-rendering="crispEdges">
+        <rect width="41" height="41" fill="white"/>
+        <path fill="black" d="M4 4h7v1h-7ZM12 4h2v1h-2ZM16 4h1v1h-1ZM18 4h5v1h-5ZM25 4h1v1h-1ZM27 4h1v1h-1ZM30 4h7v1h-7ZM4 5h1v1h-1ZM10 5h1v1h-1ZM14 5h1v1h-1ZM16 5h1v1h-1ZM20 5h2v1h-2ZM23 5h2v1h-2ZM26 5h1v1h-1ZM30 5h1v1h-1ZM36 5h1v1h-1ZM4 6h1v1h-1ZM6 6h3v1h-3ZM10 6h1v1h-1ZM17 6h1v1h-1ZM19 6h2v1h-2ZM23 6h4v1h-4ZM28 6h1v1h-1ZM30 6h1v1h-1ZM32 6h3v1h-3ZM36 6h1v1h-1ZM4 7h1v1h-1ZM6 7h3v1h-3ZM10 7h1v1h-1ZM12 7h1v1h-1ZM14 7h1v1h-1ZM18 7h1v1h-1ZM21 7h4v1h-4ZM30 7h1v1h-1ZM32 7h3v1h-3ZM36 7h1v1h-1ZM4 8h1v1h-1ZM6 8h3v1h-3ZM10 8h1v1h-1ZM12 8h2v1h-2ZM16 8h1v1h-1ZM18 8h1v1h-1ZM22 8h4v1h-4ZM27 8h1v1h-1ZM30 8h1v1h-1ZM32 8h3v1h-3ZM36 8h1v1h-1ZM4 9h1v1h-1ZM10 9h1v1h-1ZM12 9h5v1h-5ZM20 9h2v1h-2ZM23 9h1v1h-1ZM26 9h1v1h-1ZM30 9h1v1h-1ZM36 9h1v1h-1ZM4 10h7v1h-7ZM12 10h1v1h-1ZM14 10h1v1h-1ZM16 10h1v1h-1ZM18 10h1v1h-1ZM20 10h1v1h-1ZM22 10h1v1h-1ZM24 10h1v1h-1ZM26 10h1v1h-1ZM28 10h1v1h-1ZM30 10h7v1h-7ZM12 11h1v1h-1ZM14 11h1v1h-1ZM18 11h5v1h-5ZM25 11h2v1h-2ZM28 11h1v1h-1ZM4 12h1v1h-1ZM8 12h1v1h-1ZM10 12h3v1h-3ZM18 12h1v1h-1ZM21 12h1v1h-1ZM23 12h11v1h-11ZM36 12h1v1h-1ZM4 13h1v1h-1ZM7 13h3v1h-3ZM11 13h5v1h-5ZM17 13h4v1h-4ZM22 13h1v1h-1ZM24 13h4v1h-4ZM29 13h1v1h-1ZM33 13h3v1h-3ZM5 14h2v1h-2ZM8 14h5v1h-5ZM14 14h1v1h-1ZM19 14h3v1h-3ZM24 14h1v1h-1ZM27 14h2v1h-2ZM30 14h1v1h-1ZM33 14h1v1h-1ZM35 14h1v1h-1ZM12 15h2v1h-2ZM15 15h1v1h-1ZM18 15h1v1h-1ZM21 15h3v1h-3ZM25 15h1v1h-1ZM29 15h1v1h-1ZM35 15h1v1h-1ZM4 16h1v1h-1ZM6 16h1v1h-1ZM10 16h1v1h-1ZM14 16h1v1h-1ZM16 16h4v1h-4ZM22 16h5v1h-5ZM30 16h1v1h-1ZM32 16h2v1h-2ZM35 16h2v1h-2ZM7 17h1v1h-1ZM9 17h1v1h-1ZM12 17h1v1h-1ZM14 17h1v1h-1ZM17 17h1v1h-1ZM20 17h2v1h-2ZM23 17h1v1h-1ZM27 17h2v1h-2ZM31 17h1v1h-1ZM33 17h1v1h-1ZM5 18h1v1h-1ZM7 18h1v1h-1ZM9 18h4v1h-4ZM15 18h2v1h-2ZM20 18h2v1h-2ZM23 18h1v1h-1ZM25 18h1v1h-1ZM27 18h4v1h-4ZM32 18h4v1h-4ZM5 19h2v1h-2ZM9 19h1v1h-1ZM11 19h1v1h-1ZM17 19h2v1h-2ZM21 19h5v1h-5ZM28 19h5v1h-5ZM4 20h1v1h-1ZM6 20h1v1h-1ZM9 20h2v1h-2ZM12 20h1v1h-1ZM15 20h1v1h-1ZM19 20h1v1h-1ZM21 20h1v1h-1ZM25 20h3v1h-3ZM30 20h1v1h-1ZM32 20h1v1h-1ZM35 20h1v1h-1ZM5 21h1v1h-1ZM8 21h2v1h-2ZM12 21h3v1h-3ZM16 21h2v1h-2ZM19 21h1v1h-1ZM21 21h1v1h-1ZM25 21h3v1h-3ZM33 21h3v1h-3ZM5 22h4v1h-4ZM10 22h4v1h-4ZM16 22h5v1h-5ZM22 22h1v1h-1ZM26 22h2v1h-2ZM30 22h2v1h-2ZM33 22h1v1h-1ZM35 22h1v1h-1ZM6 23h4v1h-4ZM11 23h1v1h-1ZM13 23h2v1h-2ZM16 23h3v1h-3ZM20 23h1v1h-1ZM23 23h4v1h-4ZM31 23h1v1h-1ZM35 23h1v1h-1ZM4 24h4v1h-4ZM9 24h2v1h-2ZM13 24h3v1h-3ZM20 24h1v1h-1ZM25 24h2v1h-2ZM28 24h1v1h-1ZM30 24h1v1h-1ZM32 24h2v1h-2ZM4 25h3v1h-3ZM8 25h1v1h-1ZM11 25h3v1h-3ZM15 25h4v1h-4ZM22 25h3v1h-3ZM27 25h3v1h-3ZM31 25h1v1h-1ZM34 25h2v1h-2ZM7 26h2v1h-2ZM10 26h2v1h-2ZM14 26h3v1h-3ZM18 26h2v1h-2ZM21 26h2v1h-2ZM24 26h2v1h-2ZM27 26h1v1h-1ZM29 26h1v1h-1ZM31 26h1v1h-1ZM35 26h1v1h-1ZM7 27h1v1h-1ZM9 27h1v1h-1ZM13 27h3v1h-3ZM19 27h3v1h-3ZM25 27h2v1h-2ZM30 27h4v1h-4ZM4 28h2v1h-2ZM7 28h2v1h-2ZM10 28h1v1h-1ZM14 28h1v1h-1ZM17 28h2v1h-2ZM21 28h1v1h-1ZM23 28h4v1h-4ZM28 28h5v1h-5ZM35 28h2v1h-2ZM12 29h3v1h-3ZM16 29h1v1h-1ZM19 29h2v1h-2ZM22 29h1v1h-1ZM28 29h1v1h-1ZM32 29h1v1h-1ZM34 29h2v1h-2ZM4 30h7v1h-7ZM12 30h1v1h-1ZM14 30h6v1h-6ZM21 30h1v1h-1ZM24 30h3v1h-3ZM28 30h1v1h-1ZM30 30h1v1h-1ZM32 30h2v1h-2ZM35 30h1v1h-1ZM4 31h1v1h-1ZM10 31h1v1h-1ZM13 31h1v1h-1ZM15 31h1v1h-1ZM19 31h1v1h-1ZM21 31h5v1h-5ZM28 31h1v1h-1ZM32 31h1v1h-1ZM35 31h2v1h-2ZM4 32h1v1h-1ZM6 32h3v1h-3ZM10 32h1v1h-1ZM12 32h1v1h-1ZM14 32h4v1h-4ZM22 32h1v1h-1ZM24 32h1v1h-1ZM28 32h6v1h-6ZM4 33h1v1h-1ZM6 33h3v1h-3ZM10 33h1v1h-1ZM13 33h6v1h-6ZM20 33h2v1h-2ZM23 33h1v1h-1ZM25 33h1v1h-1ZM28 33h1v1h-1ZM30 33h4v1h-4ZM4 34h1v1h-1ZM6 34h3v1h-3ZM10 34h1v1h-1ZM14 34h1v1h-1ZM16 34h2v1h-2ZM20 34h2v1h-2ZM23 34h1v1h-1ZM25 34h4v1h-4ZM30 34h3v1h-3ZM34 34h1v1h-1ZM4 35h1v1h-1ZM10 35h1v1h-1ZM14 35h3v1h-3ZM21 35h1v1h-1ZM23 35h3v1h-3ZM28 35h1v1h-1ZM4 36h7v1h-7ZM12 36h2v1h-2ZM16 36h1v1h-1ZM19 36h3v1h-3ZM24 36h5v1h-5ZM30 36h1v1h-1ZM36 36h1v1h-1Z"/>
+      </svg><span>Aponte a câmera<br>do celular e baixe</span></div>
+    </div>
+  </div>
+  <figure><img src="img/manha.webp" loading="lazy" alt="Enfermeira no terraço, de olhos fechados, com o sol nascendo atrás."><video class="move" data-v="cel-manha.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video></figure>
+</section>
 </main>
+
+<footer>
+  <div class="marca"><img src="img/icone.webp" alt="" width="34" height="34">Maná</div>
+  <a href="https://vhbsolutions.github.io/mana/privacidade.html">Privacidade</a>
+  <a href="https://vhbsolutions.github.io/mana/termos.html">Termos</a>
+  <a href="https://vhbsolutions.github.io/mana/suporte.html">Suporte</a>
+  <button type="button" id="verCreditos">Créditos</button>
+</footer>
+
+<div class="barra" id="barra">
+  <img src="img/icone.webp" alt="">
+  <span>Maná<small>Grátis, sem anúncios</small></span>
+  <a class="botao claro instalar" href="#baixar">Baixar</a>
+</div>
+
+<dialog id="filme" aria-label="Filme Pão de ontem">
+  <form method="dialog"><button>Fechar</button></form>
+  <video controls playsinline preload="none" src="filme.mp4"></video>
+</dialog>
+<dialog id="creditos" aria-labelledby="t-cred">
+  <form method="dialog"><button>Fechar</button></form>
+  <div>
+    <h3 id="t-cred">Créditos</h3>
+    <p><b>Bíblia:</b> Bíblia Livre Para Todos (BLT), tradução de Jonathan Gallagher, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, e Bíblia Livre, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, em alguns versículos com a linguagem atualizada.</p>
+    <p><b>Letras:</b> Literata e Atkinson Hyperlegible Next, <a href="https://openfontlicense.org/open-font-license-official-text/">SIL Open Font License</a>.</p>
+    <p><b>Imagens:</b> cenas criadas com inteligência artificial. As telas do aplicativo são reais.</p>
+  </div>
+</dialog>
+
 <script>
-const ua = navigator.userAgent;
-const preview = /bot|crawler|spider|facebookexternalhit|^WhatsApp|preview/i.test(ua) && !/FBAN|FBAV|Instagram/i.test(ua);
-const store = /Android/i.test(ua) ? 'android' : /iPhone|iPad|iPod/i.test(ua) ? 'ios' : null;
-if (store && !preview) {
-  const statusText = document.getElementById('status');
-  statusText.textContent = store === 'ios' ? 'Abrindo a App Store…' : 'Abrindo o Google Play…';
-  setTimeout(() => { statusText.textContent = 'Se a loja não abriu, toque na opção do seu celular.'; }, 2200);
-  location.replace(document.getElementById(store).href);
-} else if (!store && !/Mobile/i.test(ua)) {
-  document.getElementById('scan').hidden = false;
-  document.getElementById('status').textContent = 'Aponte a câmera do celular para o QR Code e baixe o Maná grátis.';
-}
+(function(){
+  const $=s=>document.querySelector(s), todos=s=>[...document.querySelectorAll(s)], raiz=document.documentElement;
+  const calmo=matchMedia('(prefers-reduced-motion: reduce)');
+  const lojas={ios:'https://apps.apple.com/br/app/man%C3%A1-devocional-b%C3%ADblico/id6826708397',android:'https://play.google.com/store/apps/details?id=app.mana.leitura&referrer=utm_source%3Dsite%26utm_medium%3Dpagina'};
+  const loja=raiz.classList.contains('ios')?lojas.ios:raiz.classList.contains('android')?lojas.android:null;
+  if(loja) todos('.instalar').forEach(a=>a.href=loja);
+
+  /* O vento no topo. A foto aparece primeiro; o vídeo só vem depois que a página abriu.
+     Quem pediu menos movimento ou economia de dados fica com a foto. */
+  const vento=$('#vento'), parar=$('#parar'), rede=navigator.connection||{};
+  let quer=true, vendo=true;
+  const sopra=()=>{ if(!vento.src) return; if(quer&&vendo&&!document.hidden) vento.play().catch(()=>{}); else vento.pause() };
+  if(!calmo.matches&&!rede.saveData&&!/2g|3g/.test(rede.effectiveType||'')){
+    const comeca=()=>{ vento.src=matchMedia('(max-width:860px) and (max-aspect-ratio:1/1)').matches?'vento-alto.mp4':'vento-largo.mp4'; sopra() };
+    vento.addEventListener('playing',()=>{vento.classList.add('soprando'); parar.hidden=false},{once:true});
+    document.readyState==='complete'?comeca():addEventListener('load',()=>setTimeout(comeca,200));
+    new IntersectionObserver(([e])=>{vendo=e.isIntersecting; sopra()},{threshold:.1}).observe($('.topo'));
+    document.addEventListener('visibilitychange',sopra);
+    /* No celular em pé, cada cena do dia também se move. O vídeo só desce quando ela está chegando. */
+    const paradas=[parar], cenas=[];
+    if(matchMedia('(max-width:860px) and (max-aspect-ratio:1/1)').matches) todos('.move').forEach(v=>{
+      const c={v,vendo:false,anda(){ if(!v.src) return; if(quer&&c.vendo&&!document.hidden) v.play().catch(()=>{}); else v.pause() }}; cenas.push(c);
+      const palco=v.parentElement;
+      v.addEventListener('playing',()=>v.classList.add('soprando'),{once:true});
+      new IntersectionObserver(([e],o)=>{if(e.isIntersecting){v.src=v.dataset.v; c.anda(); o.disconnect()}},{rootMargin:'90% 0px'}).observe(palco);
+      new IntersectionObserver(([e])=>{c.vendo=e.isIntersecting; c.anda()},{threshold:.05}).observe(palco);
+      const abre=v.closest('section').querySelector('.abre,.fim .fala');
+      if(abre&&!palco.matches('.filme')){const b=parar.cloneNode(true); b.removeAttribute('id'); b.hidden=false; abre.append(b); paradas.push(b)}
+    });
+    document.addEventListener('visibilitychange',()=>cenas.forEach(c=>c.anda()));
+    /* Com a bateria em modo de economia, o iPhone só deixa o vídeo andar depois de um toque */
+    addEventListener('touchend',()=>{ if(!quer) return; if(vento.paused) sopra(); cenas.forEach(c=>{if(c.vendo&&c.v.paused) c.anda()}) },{passive:true});
+    paradas.forEach(b=>b.onclick=()=>{quer=!quer; raiz.classList.toggle('parado',!quer); paradas.forEach(x=>x.setAttribute('aria-label',quer?'Parar o movimento do fundo':'Voltar o movimento do fundo')); sopra(); cenas.forEach(c=>c.anda())});
+  }
+
+  /* A barra de cima do navegador do celular acompanha a cor de cada cena */
+  const tema=$('meta[name=theme-color]'), cores={topo:'#CFE0C6',chao:'#0E2C35',nome:'#1A0F0A',manha:'#0E0A06',meio:'#6A3317',tarde:'#0D4850',noite:'#000000',duvidas:'#000000',fim:'#0E2C35'};
+  if(innerWidth<861){ const olho=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting) tema.content=cores[e.target.classList[0]]}),{rootMargin:'0px 0px -96% 0px'}); todos('main section').forEach(x=>cores[x.classList[0]]&&olho.observe(x)) }
+
+  /* No celular, o relógio corre da hora anterior até a hora da cena */
+  if(!calmo.matches&&matchMedia('(max-width:860px) and (max-aspect-ratio:1/1)').matches){
+    const min=h=>{const [a,b]=h.split('h'); return a*60+(+b||0)}, rel=todos('.hora');
+    rel.forEach((r,i)=>{ const fim=r.dataset.h, z=min(fim), de=i?min(rel[i-1].dataset.h):300; r.setAttribute('role','img'); r.setAttribute('aria-label',fim);
+      new IntersectionObserver(([e],o)=>{ if(!e.isIntersecting) return; o.disconnect(); const t0=performance.now(), D=1300;
+        (function anda(t){const k=Math.min(1,Math.max(0,(t-t0)/D)), m=Math.round(de+(z-de)*(1-Math.pow(1-k,3)));
+          r.textContent=k<1?Math.floor(m/60)+'h'+String(m%60).padStart(2,'0'):fim; if(k<1) requestAnimationFrame(anda)})(t0)
+      },{threshold:.6}).observe(r) });
+  }
+
+  /* Promessas: 31 das 365 do aplicativo, uma para cada dia do mês. */
+  const P=[["Venham a mim, todos que lutam e que carregam um peso grande demais. Eu lhes darei descanso.", "Mateus 11:28", "Bíblia Livre Para Todos"], ["O SENHOR é meu pastor, nada me faltará.", "Salmo 23:1", "Bíblia Livre"], ["Lembrem-se de que eu estou sempre com vocês, até o fim do mundo.", "Mateus 28:20", "Bíblia Livre Para Todos"], ["Entreguem nas mãos de Deus todas as suas preocupações, pois ele cuida de vocês.", "1 Pedro 5:7", "Bíblia Livre Para Todos"], ["Deus é nosso refúgio e força; socorro oportuno nas angústias.", "Salmo 46:1", "Bíblia Livre"], ["O SENHOR está perto daqueles que estão com o coração partido, e salva os aflitos de espírito.", "Salmo 34:18", "Bíblia Livre"], ["Peçam e lhes será dado; busquem e encontrarão; batam e a porta se abrirá para vocês.", "Mateus 7:7", "Bíblia Livre Para Todos"], ["Todos aqueles que o Pai me dá virão a mim, e eu não rejeitarei nenhum deles.", "João 6:37", "Bíblia Livre Para Todos"], ["Mesmo que meu pai e minha mãe me abandonem, o SENHOR me recolherá.", "Salmo 27:10", "Bíblia Livre, adaptada"], ["Felizes as pessoas que choram, pois elas serão consoladas.", "Mateus 5:4", "Bíblia Livre Para Todos"], ["Nunca se cansem de fazer o bem, pois, se não desistirmos, faremos a colheita no momento certo.", "Gálatas 6:9", "Bíblia Livre Para Todos"], ["Ele não deixará o seu pé se abalar, nem cochilará o seu guardião. Veja: não cochilará nem dormirá o Guardião de Israel.", "Salmo 121:3-4", "Bíblia Livre, adaptada"], ["Eu me deitarei e dormirei em paz; porque só tu, SENHOR, me fazes descansar seguro.", "Salmo 4:8", "Bíblia Livre, adaptada"], ["Porque eu, o SENHOR, seu Deus, te seguro pela mão direita, e te digo: Não tenha medo; eu te ajudo.", "Isaías 41:13", "Bíblia Livre, adaptada"], ["E ele disse: Meu rosto irá com você, e eu te farei descansar.", "Êxodo 33:14", "Bíblia Livre, adaptada"], ["Eu não os deixarei abandonados como órfãos; eu voltarei para vocês.", "João 14:18", "Bíblia Livre Para Todos"], ["Ele sara os de coração partido, e os cura de suas dores.", "Salmo 147:3", "Bíblia Livre, adaptada"], ["Não tenha medo, pequeno rebanho, pois o seu Pai tem prazer em lhe dar o Reino.", "Lucas 12:32", "Bíblia Livre Para Todos"], ["Se Deus é por nós, quem poderá ser contra nós?", "Romanos 8:31", "Bíblia Livre Para Todos"], ["Ele dá força ao cansado, e multiplica as forças daquele que não tem vigor.", "Isaías 40:29", "Bíblia Livre"], ["Eu posso fazer qualquer coisa por meio de Cristo, pois ele me fortalece!", "Filipenses 4:13", "Bíblia Livre Para Todos"], ["Bom é o SENHOR para os que nele esperam, para a alma que o busca.", "Lamentações 3:25", "Bíblia Livre"], ["Aproximem-se de Deus e ele também se aproximará de vocês.", "Tiago 4:8", "Bíblia Livre Para Todos"], ["Pois onde dois ou três se reunirem em meu nome, eu estarei lá com eles.", "Mateus 18:20", "Bíblia Livre Para Todos"], ["O SENHOR lutará por vocês; e vocês, fiquem quietos.", "Êxodo 14:14", "Bíblia Livre, adaptada"], ["Se o Filho os libertar, então, vocês serão verdadeiramente livres.", "João 8:36", "Bíblia Livre Para Todos"], ["O SENHOR está perto de todos os que o chamam; de todos os que clamam a ele sinceramente.", "Salmo 145:18", "Bíblia Livre"], ["Então, não se preocupem! Vocês valem mais do que muitos pássaros.", "Mateus 10:31", "Bíblia Livre Para Todos"], ["Aquele que está sentado no trono disse: “Eu estou fazendo tudo novo!”", "Apocalipse 21:5", "Bíblia Livre Para Todos"], ["O SENHOR é minha luz e minha salvação; a quem temerei? O SENHOR é a força da minha vida; de quem terei medo?", "Salmo 27:1", "Bíblia Livre"], ["Experimentem e vejam que o SENHOR é bom; feliz é o homem que confia nele.", "Salmo 34:8", "Bíblia Livre, adaptada"]];
+  const agora=new Date(), hoje=[agora.getFullYear(),agora.getMonth()+1,agora.getDate()].join('-'), p=P[agora.getDate()-1];
+  $('#verso').textContent='“'+p[0].replace(/[“”]/g,'')+'”'; $('#ref').textContent=p[1]; $('#cred').textContent=p[2];
+  const guarda=v=>{try{localStorage.setItem('mana_recolhida_2',v)}catch(e){}}, guardada=()=>{try{return localStorage.getItem('mana_recolhida_2')}catch(e){return null}};
+
+  /* [x%, y%, tamanho, giro]: espalhado à mão, para não ficar com cara de grade */
+  const lugares=[[8,20,.8,10],[27,9,1.1,80],[48,24,.7,200],[70,12,1.25,300],[92,27,.8,45],[16,47,1.2,140],[38,42,.6,20],[57,52,1.4,260],[81,48,.9,110],[7,76,.7,330],[29,72,1.3,60],[50,82,.8,170],[69,76,1,230],[91,79,1.2,15]];
+  const toque=matchMedia('(pointer:coarse)').matches, convite=toque?'Toque nos grãos para ler.':'Passe o mouse nos grãos para ler.';
+  const campo=$('#campo'), mao=$('#mao'), palavras=$('#verso').textContent.split(' ');
+  let graos=[],partes=[],faltam=0,pronto=false,mexeu=false,mostrou=false;
+  function espalhar(){
+    todos('.grao').forEach(g=>g.remove()); const base=innerWidth<861?46:74; pronto=false; mexeu=false; mostrou=false;
+    const n=Math.min(lugares.length,palavras.length), quais=innerWidth<861&&n<14?lugares.filter((_,i)=>i%2===0||i<2*n-14):lugares;
+    graos=quais.slice(0,n).map(([x,y,t,r],i)=>{const g=document.createElement('img'); g.src='img/grao-'+(i%9+1)+'.webp'; g.alt=''; g.className='grao';
+      g.style.cssText='left:'+x+'%;top:'+y+'%;--t:'+base*t+'px;--r:'+r+'deg;--i:'+i; campo.append(g); return {g,x,y}});
+    /* o versículo fica coberto, e cada grão descobre um pedaço, na ordem da leitura */
+    $('#trecho').textContent=''; partes=graos.map((_,i)=>{const e=document.createElement('span');
+      e.textContent=palavras.slice(Math.round(i*palavras.length/n),Math.round((i+1)*palavras.length/n)).join(' '); $('#trecho').append(e,' '); return e});
+    faltam=graos.length; $('#dica').textContent=convite;
+  }
+  function pega(o){
+    if(o.foi) return; o.foi=true;
+    const alvo=partes[partes.length-faltam], c=campo.getBoundingClientRect(), q=alvo.getBoundingClientRect(); faltam--;
+    o.g.style.setProperty('--vx',q.left+q.width/2-c.left-c.width*o.x/100+'px'); o.g.style.setProperty('--vy',q.top+q.height/2-c.top-c.height*o.y/100+'px');
+    if(mexeu&&navigator.vibrate) navigator.vibrate(8);
+    o.g.classList.add('foi'); alvo.classList.add('veio');
+    if(faltam===0) recolheu(); else if(mexeu) $('#dica').textContent=faltam===1?'Falta 1 grão.':'Faltam '+faltam+' grãos.';
+  }
+  function recolheu(){
+    if(pronto) return; pronto=true; guarda(hoje); some(); $('#dica').textContent='Pronto, é a sua de hoje.';
+    setTimeout(()=>{raiz.classList.add('recolhida'); if(document.activeElement===$('#tudo')) $('#depois').focus({preventScroll:true})},calmo.matches?0:2300);
+  }
+  function some(){ mao.getAnimations().forEach(a=>a.cancel()); campo.classList.remove('chama') }
+  function passa(e){
+    if(pronto) return; if(!mexeu){mexeu=true; some()}
+    const c=campo.getBoundingClientRect(), x=e.clientX-c.left, y=e.clientY-c.top, raio=e.pointerType==='mouse'?60:62;
+    graos.forEach(o=>{ if(Math.hypot(c.width*o.x/100-x,c.height*o.y/100-y)<raio) pega(o) });
+  }
+  /* A mão mostra como se faz: recolhe o primeiro grão sozinha e chama para o próximo */
+  async function ensina(){
+    if(mostrou||mexeu||pronto||calmo.matches) return; mostrou=true;
+    const em=o=>{const c=campo.getBoundingClientRect(); return [c.width*o.x/100-17,c.height*o.y/100-4]}, T=(p,k=1)=>'translate('+p[0]+'px,'+p[1]+'px) scale('+k+')';
+    const [a,b]=[graos[Math.min(3,graos.length-1)],graos[Math.min(7,graos.length-2)]], A=em(a), B=em(b);
+    try{
+      await mao.animate([{transform:T([A[0]-70,A[1]+110]),opacity:0},{opacity:1,offset:.3},{transform:T(A),opacity:1,offset:.8},{transform:T(A,.84),opacity:1}],{duration:1500,easing:'ease-in-out',fill:'forwards'}).finished;
+      if(mexeu) return; pega(a);
+      await mao.animate([{transform:T(A,.84),opacity:1},{transform:T(A),opacity:1,offset:.15},{transform:T(A),opacity:1,offset:.45},{transform:T(B),opacity:1}],{duration:1900,easing:'ease-in-out',fill:'forwards'}).finished;
+      if(mexeu) return; mao.animate([{transform:T(B),opacity:1},{transform:T(B,.82),opacity:1,offset:.25},{transform:T(B),opacity:1,offset:.5},{transform:T(B),opacity:1}],{duration:1500,iterations:6,easing:'ease-in-out'}); mao.getAnimations().slice(0,-1).forEach(x=>x.cancel());
+    }catch(e){}
+  }
+  campo.addEventListener('pointermove',passa); campo.addEventListener('pointerdown',passa);
+  $('#tudo').onclick=()=>{mexeu=true; some(); graos.filter(o=>!o.foi).forEach((o,i)=>setTimeout(()=>pega(o),calmo.matches?0:i*110))};
+  $('#espalhar').onclick=()=>{guarda(''); raiz.classList.remove('recolhida'); $('#amanha').textContent=fraseHoje; espalhar()};
+  const fraseHoje=$('#amanha').textContent;
+  espalhar();
+  new IntersectionObserver(([e])=>{campo.classList.toggle('chama',e.isIntersecting&&!pronto&&!mexeu); if(e.isIntersecting) setTimeout(ensina,500)},{threshold:.6}).observe(campo);
+  if(guardada()===hoje){ pronto=true; raiz.classList.add('recolhida'); $('#amanha').textContent='Você já recolheu a de hoje. A de amanhã chega pelo aplicativo.' }
+
+  $('#mandar').onclick=async()=>{
+    const texto=$('#verso').textContent+'\n'+p[1]+' ('+p[2]+')\n\nRecolhi no Maná: https://vhbsolutions.github.io/mana/baixar/';
+    if(navigator.share){ try{ await navigator.share({text:texto}) }catch(e){} }
+    else { const l=document.createElement('a'); l.href='https://wa.me/?text='+encodeURIComponent(texto); l.target='_blank'; l.rel='noopener'; l.click() }
+  };
+
+  /* Áudios reais do aplicativo */
+  const T=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0'), dur={'emaus-musica.m4a':37,'passaros-musica.m4a':31,'salmo4-descanso.m4a':63};
+  const sons=todos('.ouvir').map(b=>{
+    const total=dur[b.dataset.som]; let a=null;
+    b.innerHTML='<i><svg class="play1" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.2v15.6L20 12z"/></svg><svg class="pausa" viewBox="0 0 24 24" fill="currentColor"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg></i><b>'+b.dataset.nome+'</b><em></em><u></u>';
+    const em=b.querySelector('em'); em.textContent='Ouvir um trecho, '+T(total);
+    const mostra=()=>{const on=!a.paused&&!a.ended; b.classList.toggle('tocando',on); b.setAttribute('aria-pressed',on);
+      if('apaga' in b.dataset) raiz.classList.toggle('apagada',on&&noQuarto);
+      b.style.setProperty('--p',100*a.currentTime/(a.duration||total)+'%');
+      em.textContent=a.ended||(!a.currentTime&&a.paused)?'Ouvir um trecho, '+T(total):T(a.currentTime)+' de '+T(a.duration||total)};
+    b.onclick=()=>{ if(!a){a=new Audio(b.dataset.som); ['play','pause','timeupdate','ended'].forEach(ev=>a.addEventListener(ev,mostra))}
+      if(a.paused){sons.forEach(s=>s!==api&&s.para()); a.play().catch(()=>{em.textContent='Não consegui tocar. Tente de novo.'})} else a.pause() };
+    const api={para(){a&&a.pause()},mostra(){a&&mostra()}}; return api;
+  });
+  let noQuarto=false;
+  new IntersectionObserver(([e])=>{noQuarto=e.isIntersecting; sons[2].mostra()},{rootMargin:'-40% 0px -40% 0px'}).observe($('.noite'));
+
+  /* A primeira pergunta de verdade da Meditação */
+  $('#pesos').onclick=e=>{const b=e.target.closest('button'); if(!b) return;
+    todos('#pesos button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+    $('#resposta').textContent='O Maná tem meditações sobre '+b.dataset.r+'. Com mais quatro perguntas, ele monta uma trilha de um a três meses para você.'};
+
+  $('#orar').onclick=e=>{const b=e.currentTarget, s=b.getAttribute('aria-pressed')!=='true'; b.setAttribute('aria-pressed',s); b.textContent=s?'Você orou':'Orar agora';
+    $('#orou').textContent=s?'No aplicativo, quem pediu veria agora que alguém orou.':''};
+
+  const f=$('#filme'), v=f.querySelector('video');
+  $('#ver').onclick=()=>{sons.forEach(s=>s.para()); f.showModal(); v.play().catch(()=>{})};
+  f.addEventListener('close',()=>v.pause()); v.addEventListener('ended',()=>f.close());
+  $('#verCreditos').onclick=()=>$('#creditos').showModal();
+  todos('dialog').forEach(d=>d.addEventListener('click',e=>{if(e.target===d) d.close()}));
+
+  /* A barra do celular só aparece longe dos botões das lojas */
+  const perto=new Set(), io=new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?perto.add(e.target):perto.delete(e.target)); $('#barra').classList.toggle('sobe',!perto.size)});
+  todos('.lojas').forEach(l=>io.observe(l));
+})();
 </script>
 </body>
 </html>
