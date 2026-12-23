@@ -14,6 +14,7 @@
 <link rel="canonical" href="https://vhbsolutions.github.io/mana/baixar/">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0E2C35">
+<meta name="color-scheme" content="only light">
 <link rel="icon" href="img/icone.webp" type="image/webp">
 <link rel="apple-touch-icon" href="icon.png">
 <link rel="preload" as="image" href="img/dunas-larga.webp" media="(min-width:861px),(min-aspect-ratio:1001/1000)" fetchpriority="high">
@@ -36,7 +37,7 @@
 /* As cores saem das fotos do filme "Pão de ontem", uma para cada hora do dia.
    Regra das letras: Atkinson para tudo o que é nosso; Literata itálica só para a Bíblia. */
 :root{
-  --tinta:#0B2028; --mar:#0E2C35; --areia:#F7F3E3; --ceu:#EFE8A4; --cobre:#6A3317; --tarde:#0D4850; --ambar:#D9C19A;
+  color-scheme:only light; --tinta:#0B2028; --mar:#0E2C35; --areia:#F7F3E3; --ceu:#EFE8A4; --cobre:#6A3317; --tarde:#0D4850; --ambar:#D9C19A;
   --lado:max(clamp(20px,5vw,76px),env(safe-area-inset-left),env(safe-area-inset-right));
 }
 *,*::before,*::after{box-sizing:border-box}
@@ -93,7 +94,9 @@ section{position:relative}
 .parar .ir,.parado .parar .pa{display:none} .parado .parar .ir{display:block}
 .marca{display:inline-flex;align-items:center;gap:12px;font-weight:700;font-size:26px;letter-spacing:-.03em;min-height:48px}
 .marca img{width:42px;height:42px;border-radius:11px}
-.topo h1{margin-top:clamp(18px,4.2vh,52px);font-size:clamp(56px,9.3vw,150px)}
+/* Alguns celulares, no modo escuro, clareiam sozinhos a letra escura, e ela some no céu claro. Pintada como fundo, a cor não muda. */
+.topo h1,.marca b{background:linear-gradient(var(--tinta),var(--tinta));-webkit-background-clip:text;background-clip:text;color:transparent}
+.topo h1{margin:calc(clamp(18px,4.2vh,52px) - .12em) -.04em -.12em;padding:.12em .04em;font-size:clamp(56px,9.3vw,150px)}
 .topo h1 span:last-child{display:block}
 .pe{display:flex;align-items:flex-end;justify-content:space-between;gap:40px;color:var(--areia)}
 .pe p{font-size:clamp(20px,1.75vw,26px);line-height:1.38;max-width:25em;margin-bottom:22px;text-shadow:0 1px 14px rgba(5,22,28,.55)}
@@ -118,6 +121,8 @@ section{position:relative}
 .recolhida .antes{opacity:0;visibility:hidden;transition:opacity .5s,visibility 0s .5s}
 .campo{position:relative;min-height:340px;touch-action:pan-y;cursor:pointer;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .grao{position:absolute;width:var(--t);aspect-ratio:1;margin:calc(var(--t)/-2);transform:rotate(var(--r));filter:brightness(1.12) drop-shadow(8px 10px 6px rgba(3,18,24,.66));transition:transform .75s cubic-bezier(.5,-.25,.7,1),opacity .3s .45s;pointer-events:none}
+.grao.no-ar{filter:brightness(1.12)}
+.ceu{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;-webkit-mask-image:linear-gradient(90deg,transparent 30%,#000 48%);mask-image:linear-gradient(90deg,transparent 30%,#000 48%)}
 .chama .grao{animation:chama 3.4s ease-in-out infinite;animation-delay:calc(var(--i)*.21s)}
 @keyframes chama{0%,72%,100%{translate:0 0}80%{translate:0 -7px}88%{translate:0 0}}
 .grao.foi{animation:none;transform:translate(var(--vx),var(--vy)) rotate(calc(var(--r) + 200deg)) scale(.25);opacity:0}
@@ -258,6 +263,7 @@ dialog form button{min-height:52px;padding:0 20px;font-weight:700;text-decoratio
   .antes{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(200px,1fr) auto;padding-top:38px;padding-bottom:78px;gap:0}
   .antes h2{font-size:clamp(33px,10vw,60px)}
   .antes .campo{grid-column:1;grid-row:2;min-height:200px}
+  .ceu{-webkit-mask-image:linear-gradient(rgba(0,0,0,.22) 18%,#000 27%);mask-image:linear-gradient(rgba(0,0,0,.22) 18%,#000 27%)}
   .antes .trecho{font-size:20px;margin-bottom:2px} .antes #dica{font-size:20px;margin-bottom:8px}
   .antes>div:first-child{align-self:start}
   .antes p{margin:12px 0 8px;font-size:18px;line-height:1.42}
@@ -285,7 +291,7 @@ dialog form button{min-height:52px;padding:0 20px;font-weight:700;text-decoratio
 /* celular deitado ou janela pequena e larga: a foto larga e a frase em duas linhas */
 @media(max-width:860px) and (min-aspect-ratio:1001/1000){
   .topo picture img,.vento{object-position:62% 40%}
-  .topo h1{font-size:clamp(38px,9.3vw,80px);margin-top:12px} .topo h1 span{display:inline} .topo h1 span:last-child{display:block}
+  .topo h1{font-size:clamp(38px,9.3vw,80px);margin-top:calc(12px - .12em)} .topo h1 span{display:inline} .topo h1 span:last-child{display:block}
   .topo::after{height:50%;background:linear-gradient(transparent,rgba(6,28,35,.6) 34%,rgba(6,28,35,.74))}
   .pe{margin-top:56px}
 }
@@ -365,7 +371,7 @@ dialog form button{min-height:52px;padding:0 20px;font-weight:700;text-decoratio
   <video class="vento" id="vento" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
   <button class="parar" id="parar" type="button" aria-label="Parar o movimento do fundo" hidden><svg class="pa" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg><svg class="ir" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.2v15.6L20 12z"/></svg></button>
   <div>
-    <div class="marca"><img src="img/icone.webp" alt="" width="42" height="42">Maná</div>
+    <div class="marca"><img src="img/icone.webp" alt="" width="42" height="42"><b>Maná</b></div>
     <h1><span>Um pouco</span> <span>da Bíblia,</span> <span>todo dia.</span></h1>
   </div>
   <div class="pe">
@@ -387,6 +393,7 @@ dialog form button{min-height:52px;padding:0 20px;font-weight:700;text-decoratio
 
 <section class="chao" id="promessa" aria-labelledby="t-chao">
   <picture><source media="(max-width:860px)" srcset="img/chao-alto.webp"><img src="img/chao.webp" alt="" loading="lazy"></picture>
+  <canvas class="ceu" id="ceu" aria-hidden="true"></canvas>
   <div class="antes">
     <div>
       <h2 id="t-chao">Recolha a promessa de hoje.</h2>
@@ -616,19 +623,65 @@ dialog form button{min-height:52px;padding:0 20px;font-weight:700;text-decoratio
   const lugares=[[8,20,.8,10],[27,9,1.1,80],[48,24,.7,200],[70,12,1.25,300],[92,27,.8,45],[16,47,1.2,140],[38,42,.6,20],[57,52,1.4,260],[81,48,.9,110],[7,76,.7,330],[29,72,1.3,60],[50,82,.8,170],[69,76,1,230],[91,79,1.2,15]];
   const toque=matchMedia('(pointer:coarse)').matches, convite=toque?'Toque nos grãos para ler.':'Passe o mouse nos grãos para ler.';
   const campo=$('#campo'), mao=$('#mao'), palavras=$('#verso').textContent.split(' ');
-  let graos=[],partes=[],faltam=0,pronto=false,mexeu=false,mostrou=false;
+  let graos=[],partes=[],faltam=0,pronto=false,mexeu=false,mostrou=false,noChao=true,caindo=false,naTela=false;
   function espalhar(){
     todos('.grao').forEach(g=>g.remove()); const base=innerWidth<861?46:74; pronto=false; mexeu=false; mostrou=false;
     const n=Math.min(lugares.length,palavras.length), quais=innerWidth<861&&n<14?lugares.filter((_,i)=>i%2===0||i<2*n-14):lugares;
     graos=quais.slice(0,n).map(([x,y,t,r],i)=>{const g=document.createElement('img'); g.src='img/grao-'+(i%9+1)+'.webp'; g.alt=''; g.className='grao';
-      g.style.cssText='left:'+x+'%;top:'+y+'%;--t:'+base*t+'px;--r:'+r+'deg;--i:'+i; campo.append(g); return {g,x,y}});
+      g.style.cssText='left:'+x+'%;top:'+y+'%;--t:'+base*t+'px;--r:'+r+'deg;--i:'+i; campo.append(g); return {g,x,y,t:base*t}});
     /* o versículo fica coberto, e cada grão descobre um pedaço, na ordem da leitura */
     $('#trecho').textContent=''; partes=graos.map((_,i)=>{const e=document.createElement('span');
       e.textContent=palavras.slice(Math.round(i*palavras.length/n),Math.round((i+1)*palavras.length/n)).join(' '); $('#trecho').append(e,' '); return e});
-    faltam=graos.length; $('#dica').textContent=convite;
+    faltam=graos.length; prepara();
+  }
+
+  /* O maná cai. Os grãos esperam fora da tela, caem quando o quadro chega e só depois do pouso a pessoa recolhe.
+     Junto cai um maná miúdo, que pousa e some. Quem pediu menos movimento já encontra os grãos no chão. */
+  const ceu=$('#ceu'), acaso=(a,b)=>a+Math.random()*(b-a);
+  function prepara(){
+    caindo=false; noChao=calmo.matches||!quer; $('#dica').textContent=noChao?convite:'O maná está caindo.'; if(noChao){graos.forEach(o=>o.chao=true); return}
+    const alto=campo.getBoundingClientRect().top-$('#promessa').getBoundingClientRect().top, H=campo.offsetHeight, cel=innerWidth<861, ordem=graos.map((_,i)=>i).sort(()=>Math.random()-.5);
+    graos.forEach((o,i)=>{ const D=alto+H*o.y/100+o.t*1.6, L=acaso(14,34)*(Math.random()<.5?-1:1), giro=acaso(90,220)*(L<0?-1:1);
+      o.de=120+ordem[i]*105; o.dura=acaso(1050,1300); o.g.classList.add('no-ar');
+      o.queda=o.g.animate([
+        {translate:L+'px '+-D+'px',rotate:giro+'deg',scale:1.9},
+        {translate:-L*.8+'px '+-D*.7+'px',rotate:giro*.66+'deg',scale:1.62,offset:.34},
+        {translate:L*.5+'px '+-D*.34+'px',rotate:giro*.3+'deg',scale:1.3,offset:.68},
+        {translate:'0 0',rotate:'0deg',scale:1,offset:.92},
+        {translate:'0 0',rotate:'0deg',scale:.94,offset:.95},
+        {translate:'0 0',rotate:'0deg',scale:1}],{duration:o.dura/.92,delay:o.de,fill:'backwards'});
+      /* no celular ele passa atrás do título: fica fraquinho até chegar na areia, para o texto continuar legível */
+      const f=Math.min(.95,H*o.y/100/D), chega=cel?(f>.7?(1-f)*1.133:f>.34?.34+(.7-f)*.944:.68+(.34-f)*.706):.5;
+      o.luz=o.g.animate([{opacity:0},{opacity:cel?.2:.55,offset:Math.max(.03,chega-.16)},{opacity:1,offset:Math.min(.94,chega+.04)},{opacity:1}],{duration:o.dura/.92,delay:o.de,fill:'backwards'}); o.luz.pause();
+      o.queda.pause(); o.queda.onfinish=()=>pousa(o) });
+  }
+  function pousa(o){ if(o.chao) return; o.chao=true; o.g.classList.remove('no-ar'); o.queda.cancel(); o.luz.cancel(); if(graos.every(x=>x.chao)) pousaram() }
+  function pousaram(){ noChao=true; if(!mexeu) $('#dica').textContent=convite; convida() }
+  function convida(){ campo.classList.toggle('chama',naTela&&noChao&&!pronto&&!mexeu); if(naTela&&noChao) setTimeout(ensina,500) }
+  function chove(){
+    if(noChao||caindo||pronto) return; if(!quer){graos.forEach(pousa); return} caindo=true;
+    graos.forEach(o=>{o.queda.play(); o.luz.play()});
+    const S=ceu.getBoundingClientRect(), c=campo.getBoundingClientRect(), W=S.width, H=S.height, k=Math.min(devicePixelRatio||1,2), x=ceu.getContext('2d'), cel=innerWidth<861, desta=graos;
+    ceu.width=W*k; ceu.height=H*k; x.scale(k,k);
+    const cx=c.left-S.left, cy=c.top-S.top, miudos=Array.from({length:cel?46:96},()=>({x:cx+c.width*acaso(-.04,1.06),y:cy+c.height*acaso(-.04,1.04),t:acaso(4,cel?9:13),de:acaso(0,1500),dura:acaso(850,1350),v:acaso(8,26),f:acaso(0,6.3),r:acaso(0,6.3),img:graos[Math.floor(Math.random()*graos.length)].g}));
+    const poeira=graos.map(o=>Array.from({length:8},()=>[acaso(0,6.3),acaso(.35,.75)*o.t,acaso(.8,1.9)]));
+    const sombra=(X,Y,R,a)=>{const s=x.createRadialGradient(X,Y,0,X,Y,R); s.addColorStop(0,'rgba(3,18,24,'+a+')'); s.addColorStop(.45,'rgba(3,18,24,'+a*.7+')'); s.addColorStop(1,'rgba(3,18,24,0)'); x.fillStyle=s; x.beginPath(); x.arc(X,Y,R,0,6.3); x.fill()};
+    const t0=performance.now();
+    (function quadro(){
+      const t=performance.now()-t0; x.clearRect(0,0,W,H); if(graos!==desta||t>4600) return;
+      /* a sombra espera no chão e fecha embaixo do grão que chega */
+      graos.forEach((o,i)=>{ const p=(t-o.de)/o.dura, X=cx+c.width*o.x/100, Y=cy+c.height*o.y/100;
+        if(p>.25&&p<1&&!o.chao){const q=1-p; sombra(X+8+q*46,Y+10+q*58,o.t*(.62+q*.7),.62*(1-q*1.2))}
+        const d=(t-o.de-o.dura)/420; if(d>0&&d<1&&!o.foi) poeira[i].forEach(([a,l,s])=>{x.globalAlpha=.75*(1-d); x.fillStyle='#D8B981'; x.beginPath(); x.arc(X+Math.cos(a)*(o.t*.4+l*(1-(1-d)*(1-d))),Y+Math.sin(a)*(o.t*.4+l*(1-(1-d)*(1-d)))*.8,s,0,6.3); x.fill()}); x.globalAlpha=1 });
+      miudos.forEach(m=>{ const p=(t-m.de)/m.dura; if(p<0||!m.img.complete||!m.img.naturalWidth) return;
+        const q=Math.max(0,1-p), some=Math.max(0,(t-m.de-m.dura-350)/900); if(some>=1) return;
+        const X=m.x+Math.sin(m.f+q*5)*m.v*Math.min(1,q*3), Y=m.y-q*(m.y+30), T=m.t*(1+q*1.1);
+        if(q<.5&&!some) sombra(m.x+2+q*26,m.y+3+q*32,m.t*(.75+q),.5*(1-q*2));
+        x.globalAlpha=(1-some)*Math.min(1,p*4+.1); x.save(); x.translate(X,Y); x.rotate(m.r+q*4); x.drawImage(m.img,-T/2,-T/2,T,T); x.restore(); x.globalAlpha=1 });
+      requestAnimationFrame(quadro) })();
   }
   function pega(o){
-    if(o.foi) return; o.foi=true;
+    if(o.foi) return; o.foi=true; if(!o.chao) pousa(o);
     const alvo=partes[partes.length-faltam], c=campo.getBoundingClientRect(), q=alvo.getBoundingClientRect(); faltam--;
     o.g.style.setProperty('--vx',q.left+q.width/2-c.left-c.width*o.x/100+'px'); o.g.style.setProperty('--vy',q.top+q.height/2-c.top-c.height*o.y/100+'px');
     if(mexeu&&navigator.vibrate) navigator.vibrate(8);
@@ -641,13 +694,14 @@ dialog form button{min-height:52px;padding:0 20px;font-weight:700;text-decoratio
   }
   function some(){ mao.getAnimations().forEach(a=>a.cancel()); campo.classList.remove('chama') }
   function passa(e){
-    if(pronto) return; if(!mexeu){mexeu=true; some()}
+    if(pronto||(!noChao&&e.pointerType==='mouse')) return;
     const c=campo.getBoundingClientRect(), x=e.clientX-c.left, y=e.clientY-c.top, raio=e.pointerType==='mouse'?60:62;
-    graos.forEach(o=>{ if(Math.hypot(c.width*o.x/100-x,c.height*o.y/100-y)<raio) pega(o) });
+    const perto=graos.filter(o=>o.chao&&Math.hypot(c.width*o.x/100-x,c.height*o.y/100-y)<raio); if(!noChao&&!perto.length) return;
+    if(!mexeu){mexeu=true; some()} perto.forEach(pega);
   }
   /* A mão mostra como se faz: recolhe o primeiro grão sozinha e chama para o próximo */
   async function ensina(){
-    if(mostrou||mexeu||pronto||calmo.matches) return; mostrou=true;
+    if(mostrou||mexeu||pronto||calmo.matches||!noChao) return; mostrou=true;
     const em=o=>{const c=campo.getBoundingClientRect(); return [c.width*o.x/100-17,c.height*o.y/100-4]}, T=(p,k=1)=>'translate('+p[0]+'px,'+p[1]+'px) scale('+k+')';
     const [a,b]=[graos[Math.min(3,graos.length-1)],graos[Math.min(7,graos.length-2)]], A=em(a), B=em(b);
     try{
@@ -659,10 +713,10 @@ dialog form button{min-height:52px;padding:0 20px;font-weight:700;text-decoratio
   }
   campo.addEventListener('pointermove',passa); campo.addEventListener('pointerdown',passa);
   $('#tudo').onclick=()=>{mexeu=true; some(); graos.filter(o=>!o.foi).forEach((o,i)=>setTimeout(()=>pega(o),calmo.matches?0:i*110))};
-  $('#espalhar').onclick=()=>{guarda(''); raiz.classList.remove('recolhida'); $('#amanha').textContent=fraseHoje; espalhar()};
+  $('#espalhar').onclick=()=>{guarda(''); raiz.classList.remove('recolhida'); $('#amanha').textContent=fraseHoje; espalhar(); chove()};
   const fraseHoje=$('#amanha').textContent;
   espalhar();
-  new IntersectionObserver(([e])=>{campo.classList.toggle('chama',e.isIntersecting&&!pronto&&!mexeu); if(e.isIntersecting) setTimeout(ensina,500)},{threshold:.6}).observe(campo);
+  new IntersectionObserver(([e])=>{naTela=e.isIntersecting; if(naTela) chove(); convida()},{threshold:.55}).observe(campo);
   if(guardada()===hoje){ pronto=true; raiz.classList.add('recolhida'); $('#amanha').textContent='Você já recolheu a de hoje. A de amanhã chega pelo aplicativo.' }
 
   $('#mandar').onclick=async()=>{
