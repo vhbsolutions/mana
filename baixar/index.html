@@ -17,7 +17,7 @@
 <link rel="icon" href="img/icone.webp" type="image/webp">
 <link rel="apple-touch-icon" href="icon.png">
 <link rel="preload" as="image" href="img/dunas-larga.webp" media="(min-width:861px),(min-aspect-ratio:1001/1000)" fetchpriority="high">
-<link rel="preload" as="image" href="img/dunas-alta.webp" media="(max-width:860px) and (max-aspect-ratio:1/1)" fetchpriority="high">
+<link rel="preload" as="image" href="img/amanhecer-alto.webp" media="(max-width:860px) and (max-aspect-ratio:1/1)" fetchpriority="high">
 <link rel="preload" href="atkinson-700.woff2" as="font" type="font/woff2" crossorigin>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"MobileApplication","name":"Maná: devocional bíblico","applicationCategory":"LifestyleApplication","operatingSystem":"iOS, Android","inLanguage":"pt-BR","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"BRL"},"sameAs":["https://apps.apple.com/br/app/man%C3%A1-devocional-b%C3%ADblico/id6826708397","https://play.google.com/store/apps/details?id=app.mana.leitura"]}
@@ -87,7 +87,7 @@ section{position:relative}
 .topo picture img,.vento{width:100%;height:100%;object-fit:cover;object-position:62% 40%}
 .vento{position:absolute;inset:0;z-index:-1;opacity:0;transition:opacity 1.2s}
 .vento.soprando{opacity:1}
-.topo::after{content:"";position:absolute;inset:auto 0 0;height:46%;z-index:-1;background:linear-gradient(transparent,rgba(6,28,35,.5) 40%,rgba(6,28,35,.68))}
+.topo::after{content:"";position:absolute;inset:auto 0 0;height:46%;z-index:-1;background:linear-gradient(transparent,rgba(6,28,35,.55) 40%,rgba(6,28,35,.71))}
 .parar{position:absolute;right:var(--lado);top:86px;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;color:var(--tinta);opacity:.72;transition:opacity .2s}
 .parar:hover{opacity:1} .parar svg{width:20px;height:20px}
 .parar .ir,.parado .parar .pa{display:none} .parado .parar .ir{display:block}
@@ -248,7 +248,7 @@ dialog form button{min-height:52px;padding:0 20px;font-weight:700;text-decoratio
   .barra .botao{min-height:50px;padding:0 20px}
   .topo picture img,.vento{object-position:50% 58%}
   .parar{top:22px;right:12px}
-  .topo::after{height:51%;background:linear-gradient(transparent,rgba(6,28,35,.5) 22%,rgba(6,28,35,.72))}
+  .topo::after{height:51%;background:linear-gradient(transparent,rgba(6,28,35,.62) 22%,rgba(6,28,35,.76))}
   @media(max-height:640px){.topo::after{height:54%;background:linear-gradient(transparent,rgba(6,28,35,.66) 20%,rgba(6,28,35,.74))}}
   @media(max-width:350px){.barra{gap:9px;padding-left:12px;padding-right:12px}.barra .botao{padding:0 15px}.barra small{font-size:14.5px;letter-spacing:-.01em;white-space:nowrap}}
   .topo h1{font-size:clamp(52px,17.4vw,104px)}
@@ -358,9 +358,10 @@ dialog form button{min-height:52px;padding:0 20px;font-weight:700;text-decoratio
 <main>
 <section class="topo" id="inicio">
   <picture>
-    <source media="(max-width:860px) and (max-aspect-ratio:1/1)" srcset="img/dunas-alta.webp">
+    <source media="(max-width:860px) and (max-aspect-ratio:1/1)" srcset="img/amanhecer-alto.webp">
     <img src="img/dunas-larga.webp" alt="" fetchpriority="high">
   </picture>
+  <video class="vento" id="sol" muted playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
   <video class="vento" id="vento" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
   <button class="parar" id="parar" type="button" aria-label="Parar o movimento do fundo" hidden><svg class="pa" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg><svg class="ir" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.2v15.6L20 12z"/></svg></button>
   <div>
@@ -554,17 +555,22 @@ dialog form button{min-height:52px;padding:0 20px;font-weight:700;text-decoratio
   const loja=raiz.classList.contains('ios')?lojas.ios:raiz.classList.contains('android')?lojas.android:null;
   if(loja) todos('.instalar').forEach(a=>a.href=loja);
 
-  /* O vento no topo. A foto aparece primeiro; o vídeo só vem depois que a página abriu.
+  /* O amanhecer no topo. A foto aparece primeiro; o vídeo só vem depois que a página abriu.
+     O sol sobe uma vez só (sol) e, com ele já alto, a areia continua voando sem parar (vento).
      Quem pediu menos movimento ou economia de dados fica com a foto. */
-  const vento=$('#vento'), parar=$('#parar'), rede=navigator.connection||{};
-  let quer=true, vendo=true, barrado=false;
+  const sol=$('#sol'), vento=$('#vento'), parar=$('#parar'), rede=navigator.connection||{};
+  let quer=true, vendo=true, barrado=false, alto=false;
   /* Se o navegador não deixar o vídeo começar sozinho (economia de energia), aparece o botão de tocar e qualquer clique solta */
   const barra=e=>{ if(e&&e.name==='NotAllowedError'&&quer){barrado=true; raiz.classList.add('parado'); parar.hidden=false} };
-  const sopra=()=>{ if(!vento.src) return; if(quer&&vendo&&!document.hidden) vento.play().catch(barra); else vento.pause() };
+  const sopra=()=>{ if(!sol.src) return; const vai=quer&&vendo&&!document.hidden; [!sol.ended&&sol,alto&&vento].forEach(v=>v&&(vai?v.play().catch(barra):v.pause())) };
   /* O navegador erra ao dizer que a internet é 3g, por isso só a 2g fica com a foto */
   if(!calmo.matches&&!rede.saveData&&!/2g/.test(rede.effectiveType||'')){
-    const comeca=()=>{ vento.src=matchMedia('(max-width:860px) and (max-aspect-ratio:1/1)').matches?'vento-alto.mp4':'vento-largo.mp4'; sopra() };
-    vento.addEventListener('playing',()=>{vento.classList.add('soprando'); parar.hidden=false},{once:true});
+    const lado=matchMedia('(max-width:860px) and (max-aspect-ratio:1/1)').matches?'alto':'largo';
+    const comeca=()=>{ sol.src='sol-'+lado+'.mp4'; sopra() };
+    const troca=()=>{ if(!alto){alto=true; sopra()} };
+    sol.addEventListener('playing',()=>{sol.classList.add('soprando'); parar.hidden=false; vento.preload='auto'; vento.src='vento-sol-'+lado+'.mp4'},{once:true});
+    sol.addEventListener('timeupdate',()=>{if(sol.currentTime>6.6) troca()}); sol.addEventListener('ended',troca);
+    vento.addEventListener('playing',()=>vento.classList.add('soprando'),{once:true});
     document.readyState==='complete'?comeca():addEventListener('load',()=>setTimeout(comeca,200));
     new IntersectionObserver(([e])=>{vendo=e.isIntersecting; sopra()},{threshold:.1}).observe($('.topo'));
     document.addEventListener('visibilitychange',sopra);
@@ -581,7 +587,7 @@ dialog form button{min-height:52px;padding:0 20px;font-weight:700;text-decoratio
     });
     document.addEventListener('visibilitychange',()=>cenas.forEach(c=>c.anda()));
     /* Com a bateria em modo de economia, o iPhone e o Mac só deixam o vídeo andar depois de um toque ou clique */
-    const solta=()=>{ if(!quer) return; if(barrado){barrado=false; raiz.classList.remove('parado')} if(vento.paused) sopra(); cenas.forEach(c=>{if(c.vendo&&c.v.paused) c.anda()}) };
+    const solta=()=>{ if(!quer) return; if(barrado){barrado=false; raiz.classList.remove('parado')} if((alto?vento:sol).paused) sopra(); cenas.forEach(c=>{if(c.vendo&&c.v.paused) c.anda()}) };
     ['touchend','click','keydown'].forEach(n=>addEventListener(n,solta,{passive:true})); addEventListener('pageshow',sopra); addEventListener('focus',sopra);
     paradas.forEach(b=>b.onclick=()=>{ if(barrado) return solta(); quer=!quer; raiz.classList.toggle('parado',!quer); paradas.forEach(x=>x.setAttribute('aria-label',quer?'Parar o movimento do fundo':'Voltar o movimento do fundo')); sopra(); cenas.forEach(c=>c.anda())});
   }
