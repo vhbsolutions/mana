@@ -557,9 +557,12 @@ dialog form button{min-height:52px;padding:0 20px;font-weight:700;text-decoratio
   /* O vento no topo. A foto aparece primeiro; o vídeo só vem depois que a página abriu.
      Quem pediu menos movimento ou economia de dados fica com a foto. */
   const vento=$('#vento'), parar=$('#parar'), rede=navigator.connection||{};
-  let quer=true, vendo=true;
-  const sopra=()=>{ if(!vento.src) return; if(quer&&vendo&&!document.hidden) vento.play().catch(()=>{}); else vento.pause() };
-  if(!calmo.matches&&!rede.saveData&&!/2g|3g/.test(rede.effectiveType||'')){
+  let quer=true, vendo=true, barrado=false;
+  /* Se o navegador não deixar o vídeo começar sozinho (economia de energia), aparece o botão de tocar e qualquer clique solta */
+  const barra=e=>{ if(e&&e.name==='NotAllowedError'&&quer){barrado=true; raiz.classList.add('parado'); parar.hidden=false} };
+  const sopra=()=>{ if(!vento.src) return; if(quer&&vendo&&!document.hidden) vento.play().catch(barra); else vento.pause() };
+  /* O navegador erra ao dizer que a internet é 3g, por isso só a 2g fica com a foto */
+  if(!calmo.matches&&!rede.saveData&&!/2g/.test(rede.effectiveType||'')){
     const comeca=()=>{ vento.src=matchMedia('(max-width:860px) and (max-aspect-ratio:1/1)').matches?'vento-alto.mp4':'vento-largo.mp4'; sopra() };
     vento.addEventListener('playing',()=>{vento.classList.add('soprando'); parar.hidden=false},{once:true});
     document.readyState==='complete'?comeca():addEventListener('load',()=>setTimeout(comeca,200));
@@ -568,7 +571,7 @@ dialog form button{min-height:52px;padding:0 20px;font-weight:700;text-decoratio
     /* Cada cena do dia também se move. O vídeo só desce quando ela está chegando, e o computador recebe um corte mais nítido. */
     const paradas=[parar], cenas=[], cel=matchMedia('(max-width:860px) and (max-aspect-ratio:1/1)').matches;
     todos('.move').forEach(v=>{
-      const c={v,vendo:false,anda(){ if(!v.src) return; if(quer&&c.vendo&&!document.hidden) v.play().catch(()=>{}); else v.pause() }}; cenas.push(c);
+      const c={v,vendo:false,anda(){ if(!v.src) return; if(quer&&c.vendo&&!document.hidden) v.play().catch(barra); else v.pause() }}; cenas.push(c);
       const palco=v.parentElement; if(!cel&&palco.matches('.cena-cel')) return;
       v.addEventListener('playing',()=>v.classList.add('soprando'),{once:true});
       new IntersectionObserver(([e],o)=>{if(e.isIntersecting){v.src=cel?v.dataset.v:v.dataset.v.replace('cel-','pc-'); c.anda(); o.disconnect()}},{rootMargin:'90% 0px'}).observe(palco);
@@ -577,9 +580,10 @@ dialog form button{min-height:52px;padding:0 20px;font-weight:700;text-decoratio
       if(abre&&!(cel&&palco.matches('.filme'))){const b=parar.cloneNode(true); b.removeAttribute('id'); b.hidden=false; if(!cel) b.classList.add('na-cena'); abre.append(b); paradas.push(b)}
     });
     document.addEventListener('visibilitychange',()=>cenas.forEach(c=>c.anda()));
-    /* Com a bateria em modo de economia, o iPhone só deixa o vídeo andar depois de um toque */
-    addEventListener('touchend',()=>{ if(!quer) return; if(vento.paused) sopra(); cenas.forEach(c=>{if(c.vendo&&c.v.paused) c.anda()}) },{passive:true});
-    paradas.forEach(b=>b.onclick=()=>{quer=!quer; raiz.classList.toggle('parado',!quer); paradas.forEach(x=>x.setAttribute('aria-label',quer?'Parar o movimento do fundo':'Voltar o movimento do fundo')); sopra(); cenas.forEach(c=>c.anda())});
+    /* Com a bateria em modo de economia, o iPhone e o Mac só deixam o vídeo andar depois de um toque ou clique */
+    const solta=()=>{ if(!quer) return; if(barrado){barrado=false; raiz.classList.remove('parado')} if(vento.paused) sopra(); cenas.forEach(c=>{if(c.vendo&&c.v.paused) c.anda()}) };
+    ['touchend','click','keydown'].forEach(n=>addEventListener(n,solta,{passive:true})); addEventListener('pageshow',sopra); addEventListener('focus',sopra);
+    paradas.forEach(b=>b.onclick=()=>{ if(barrado) return solta(); quer=!quer; raiz.classList.toggle('parado',!quer); paradas.forEach(x=>x.setAttribute('aria-label',quer?'Parar o movimento do fundo':'Voltar o movimento do fundo')); sopra(); cenas.forEach(c=>c.anda())});
   }
 
   /* A barra de cima do navegador do celular acompanha a cor de cada cena */
